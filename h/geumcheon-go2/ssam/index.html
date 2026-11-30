@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>금천고2 학교쌤 수업노트</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#151b2e;--sub:#5a6580;--line:#dce2ef;--pri:#1d4ed8;--priL:#e8effd;--ans:#c0262d;--navy:#1e2a44;
+--g:#b3261e;--gL:#fdecea;--v:#4338ca;--vL:#ece9fd;--c:#8a5a00;--cL:#fdf1d8;
+--pi:#fff6b0;--piInk:#4a3f00;--piSub:#8a7a1f;--okBg:#eef3fe;--ngBg:#fdeeee}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1220;--card:#171d30;--ink:#e8ecf7;--sub:#9aa6c4;--line:#283049;--pri:#8ab4ff;--priL:#18243f;--ans:#ff8a80;--navy:#e8ecf7;
+--g:#ff8a80;--gL:#3a1d1d;--v:#a5a0ff;--vL:#25214a;--c:#ffc765;--cL:#3a2c10;
+--pi:#4d4416;--piInk:#fff3b0;--piSub:#d9c76a;--okBg:#18243f;--ngBg:#3a1d1d}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;font-size:17px;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 90px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+h1{font-size:21px;margin:4px 0 2px;line-height:1.35}
+.lede{color:var(--sub);font-size:14.5px;margin:0 0 14px}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+.acc>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:14px 16px;text-align:left;min-height:58px}
+.acc .al{font-size:17px;font-weight:800}
+.acc .am{font-size:12.5px;color:var(--sub);display:block;font-weight:400}
+.acc .sign{font-size:22px;color:var(--sub);width:22px;text-align:center;flex:none}
+.rows{border-top:1px solid var(--line)}
+.grp{font-size:12.5px;font-weight:800;color:var(--pri);padding:10px 16px 2px}
+.row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;border-top:1px solid var(--line);padding:11px 16px;text-align:left;min-height:56px}
+.rows .row:first-child,.grp+.row{border-top:0}
+.rn{font-size:16px;font-weight:800;display:block}
+.rs{font-size:13px;color:var(--sub);display:block}
+.chips{display:flex;gap:5px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+.ch{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ch.g{color:var(--g);background:var(--gL)}.ch.v{color:var(--v);background:var(--vL)}.ch.c{color:var(--c);background:var(--cL)}
+.row.fin .rn{color:var(--pri)}
+.prog{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden;width:120px}
+.prog i{display:block;height:100%;background:var(--pri)}
+.top{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.top a.back{display:inline-flex;align-items:center;text-decoration:none}
+.back{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:14px;color:var(--sub);min-height:36px}
+.ut{font-size:18px;font-weight:800;line-height:1.3}
+.us{font-size:13.5px;color:var(--sub)}
+.filt{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+.fb{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700;min-height:36px}
+.fb.on{background:var(--navy);border-color:var(--navy);color:var(--card)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px}
+.tp{font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.tp.g{color:var(--g);background:var(--gL)}.tp.v{color:var(--v);background:var(--vL)}.tp.c{color:var(--c);background:var(--cL)}
+.pos{font-size:13.5px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px}
+.where{font-size:12.5px;color:var(--sub);margin-bottom:6px}
+.stem{font-size:17.5px;line-height:1.85;font-weight:500;color:var(--navy)}
+.hl{font-weight:800;border-radius:4px;padding:0 2px}
+.hl.g{color:var(--g);background:var(--gL)}.hl.v{color:var(--v);background:var(--vL)}.hl.c{color:var(--c);background:var(--cL)}
+.blank{display:inline-block;min-width:64px;border-bottom:2.5px solid var(--navy);text-align:center;margin:0 2px;line-height:1.3}
+.blank.fill{border-color:var(--pri);color:var(--pri);font-weight:800}
+.ask{font-size:15.5px;font-weight:800;margin:12px 0 6px;padding-top:10px;border-top:1px dashed var(--line)}
+.ob{display:block;width:100%;text-align:left;font-size:16px;line-height:1.5;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;min-height:46px}
+.ob .k{display:none;color:var(--sub);font-size:13.5px;margin-top:2px;font-weight:400}
+.done .ob{pointer-events:none}.done .ob .k{display:block}
+.ob .wy{display:none;font-size:14px;font-weight:400;line-height:1.6}.done .ob .wy{display:block}
+.wl{font-size:13px;font-weight:800;color:var(--pri);margin:10px 0 2px}.kl{display:block;font-size:12px;font-weight:800;color:var(--pri);margin-bottom:1px}
+.done .ob{position:relative;background:var(--card);padding:12px 14px 12px 14px;border-radius:14px}
+.ob .ot{display:flex;align-items:flex-start;gap:8px;padding-right:74px}
+.ob .on{color:var(--sub);font-weight:400;flex:none}
+.done .ob .ow{font-weight:700;font-size:16.5px}
+.ob .k{padding-left:24px}
+.ob .wy{border-left:3px solid var(--line);padding-left:9px;margin:6px 0 0 24px;color:var(--ink)}
+.ob .bd{display:none;position:absolute;top:10px;right:10px;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;border:1.5px solid;background:var(--card)}
+.ob.ok{border-color:#1d4ed8;background:linear-gradient(120deg,#e3ecfd 0%,#f3f7ff 45%,var(--card) 100%)}
+.ob.ok .bd.b1{display:inline-block;color:#1d4ed8;border-color:#1d4ed8}
+.ob.ok .wy{border-left-color:#1d4ed8}
+.ob.ng{border-color:var(--ans);background:linear-gradient(120deg,#fde3e3 0%,#fdf1f1 45%,var(--card) 100%)}
+.ob.ng .bd.b2{display:inline-block;color:var(--ans);border-color:var(--ans)}
+.ob.ng .wy{border-left-color:var(--ans)}
+@media(prefers-color-scheme:dark){.ob.ok{background:linear-gradient(120deg,#18243f 0%,var(--card) 100%)}.ob.ng{background:linear-gradient(120deg,#3a1d1d 0%,var(--card) 100%)}}
+.pf{font-size:13.5px;font-weight:800;color:var(--pri);margin:14px 0 2px}
+.ex{display:none;margin-top:10px}
+.done .ex{display:block}
+.res{font-weight:800;font-size:15px;margin-bottom:2px}.res.o{color:var(--pri)}.res.x{color:var(--ans)}
+.why{font-size:15.5px;line-height:1.7}
+.clue{font-size:13px;color:var(--sub);margin-top:8px}.clue b{color:var(--ink)}
+mark.fx{background:linear-gradient(transparent 45%,#ffe066 45%,#ffe066 92%,transparent 92%);color:inherit;font-weight:700;padding:0 1px;border-radius:2px}
+.pit mark.fx{background:linear-gradient(transparent 45%,#ffb84d 45%,#ffb84d 92%,transparent 92%)}
+@media(prefers-color-scheme:dark){mark.fx{background:linear-gradient(transparent 45%,#7a6400 45%,#7a6400 92%,transparent 92%)}.pit mark.fx{background:linear-gradient(transparent 45%,#8a5a00 45%,#8a5a00 92%,transparent 92%)}}
+.kk{border-left:4px solid var(--pri);background:var(--priL);border-radius:0 8px 8px 0;padding:7px 11px;margin:9px 0 4px;font-size:14.5px;line-height:1.65}
+.pit{position:relative;background:var(--pi);color:var(--piInk);margin:14px 4px 4px 2px;padding:13px 14px 11px;border-radius:2px 2px 16px 2px;box-shadow:0 3px 8px rgba(80,60,0,.16);transform:rotate(-.35deg)}
+.pt{display:block;font-size:11.5px;font-weight:800;color:var(--piSub);letter-spacing:.3px;margin-bottom:2px}
+.pit p{margin:0;font-size:15.5px;font-weight:600;line-height:1.6}
+.next{display:block;width:100%;margin:14px 0 0;border:0;border-radius:14px;background:var(--navy);color:var(--card);font-size:16.5px;font-weight:800;padding:14px;min-height:52px}
+.next[hidden]{display:none}
+.wrapup{margin-top:14px}
+.wrapup .pit{padding:18px 18px 16px;transform:rotate(-.25deg)}
+.wrapup ol{margin:6px 0 0;padding-left:20px}
+.wrapup li{font-size:15.5px;font-weight:600;line-height:1.65;margin:5px 0}
+.score{font-size:15px;color:var(--sub);margin:14px 2px 0}
+.btn2{display:block;width:100%;margin:10px 0 0;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:15.5px;font-weight:700;padding:12px;min-height:48px}
+.empty{color:var(--sub);font-size:15px;padding:20px 4px}
+.src{margin:12px 0 0;border:1.5px solid #e8a020;border-left-width:6px;border-radius:12px;background:linear-gradient(120deg,#fff1d6 0%,#fffaf0 60%,var(--card) 100%);padding:11px 13px;color:var(--ink)}.src .sl{display:block;font-size:13px;font-weight:800;color:#8a5a00}.src .st{display:block;font-size:15.5px;font-weight:800;margin:3px 0 6px}.src .sg{display:inline-block;font-size:14px;font-weight:700;color:var(--pri);text-decoration:none;border-bottom:1.5px solid var(--pri)}@media(prefers-color-scheme:dark){.src{background:linear-gradient(120deg,#3a2a08 0%,var(--card) 100%);border-color:#c98a1a}.src .sl{color:#ffc765}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+window.APP_HOME = "../index.html";
+var DATA = {"version":"261130","school":"금천고2","title":"금천고2 학교쌤 수업노트","sections":[{"id":"g3","label":"교과서 3과","meta":"There's More than One Way to Vote"},{"id":"g4","label":"교과서 4과","meta":"Breaking the Cycle: Solutions to E-waste"}],"units":[{"id":"l3-1","sec":"g3","name":"3과 (1)","sub":"집단 의사 결정과 투표 · 학생 자치회의 고민","wrap":["개인 선택은 점심 상대부터 직업까지, 집단 결정은 수많은 목소리가 부딪혀 더 복잡함","투표 = 집단 결정을 더 공정하고 더 효율적으로 만드는 방법, 방식도 다양하게 개발됨","학생 자치회의 고민: 어려움에 처한 아이들을 위한 모금 방법 (A 미술 전시회 · B 빵 바자회 · C 자선 콘서트)","Akers 선생님의 조언: 익숙한 방법 말고 다른 투표 방식을 시도","시험 포인트: 의문사 + to V / 선행사 + where / encourage + O + (not) to V / be given + 직접목적어"],"items":[{"t":"g","w":"수업노트 1쪽 · 노트: 의문사 + to V (주어·동사 축약)","s":"We make many personal choices in our lives, from who to have lunch with to {what career} ___.","q":"빈칸에 알맞은 것은?","o":[{"t":"to pursue","ko":"to부정사 to pursue(원형 pursue: 추구하다)","why":""},{"t":"pursuing","ko":"-ing형 pursuing(추구하는 것)","why":"의문사 what career 뒤에 -ing를 바로 붙이면 '무엇을 추구할지'라는 덩어리가 만들어지지 않아요. 의문사 뒤에는 to V가 와요."},{"t":"pursued","ko":"과거분사 pursued(추구된)","why":"pursued는 '추구된'이라는 수동의 뜻이에요. '어떤 직업을 추구할지'라는 능동의 뜻과 맞지 않아요."}],"a":0,"e":"'what career we should pursue(우리가 어떤 직업을 추구해야 할지)'에서 ==주어와 동사를 줄이면 '의문사 + to V'==가 돼요. 그래서 'what career ==to pursue==(원형 pursue: 추구하다)'가 정답이에요. 앞의 'who to have lunch with(누구와 점심을 먹을지)'도 같은 구조예요.","k":"우리는 우리의 삶에서 많은 개인적인 선택을 한다, ==누구와 점심을 먹을지부터 어떤 직업을 추구할지까지==.","m":"첫 문장 = ==개인의 선택== (점심 상대 → 직업). 바로 뒤에 ==집단으로 하는 결정==이 대비돼요.","src":{"l":"3과 좌본문우해석 1번","h":"../L3/jwa.html"}},{"t":"g","w":"수업노트 1쪽 · 노트: 선행사 + 관계부사 + 완전한 절","s":"However, there are many {situations} ___ we must make decisions as a group.","q":"빈칸에 알맞은 것은?","o":[{"t":"which","ko":"관계대명사 which(~하는 것)","why":"which 뒤에는 주어나 목적어가 빠진 불완전한 절이 와요. 'we must make decisions as a group'은 목적어(decisions)까지 다 있는 완전한 절이라 맞지 않아요."},{"t":"where","ko":"관계부사 where(~하는 곳, ~하는 상황)","why":""},{"t":"what","ko":"관계대명사 what(~하는 것)","why":"what은 앞에 선행사 없이 쓰는 말이에요. 여기는 앞에 선행사 situations(상황들)가 이미 있어서 쓸 수 없어요."}],"a":1,"e":"선행사 situations(상황들) 뒤에 ==완전한 절==(we must make decisions as a group)이 이어지면 관계부사 ==where==가 와요. where는 장소뿐 아니라 '~하는 상황'도 받을 수 있어요. 노트에 '선행사 + 관계부사 + 완전'이라고 적어 둔 자리예요.","k":"하지만 ==우리가 집단으로서 결정을 내려야 하는== 상황이 많이 있다.","m":"개인 선택과 달리 ==집단으로 결정해야 하는 상황==이 있어요. 이어서 집단 의사 결정이 왜 어려운지 나와요.","src":{"l":"3과 좌본문우해석 2번","h":"../L3/jwa.html"}},{"t":"g","w":"수업노트 2쪽 · 노트: encourage + O + to V (not to V / but to V)","s":"she encouraged them {___} the familiar voting method, but to try something different instead.","q":"빈칸에 알맞은 것은?","o":[{"t":"not use","ko":"not + 동사원형 not use(사용하지 않다)","why":"encourage + 목적어 뒤에는 to V가 와야 해요. to가 빠지면 뒤의 'but to try'와도 짝이 맞지 않아요."},{"t":"not using","ko":"not + -ing형 not using(사용하지 않는 것)","why":"encourage는 목적어 뒤에 -ing를 쓰지 않고 to V를 써요. 뒤의 'to try'와 나란히 맞추려면 not to use가 돼요."},{"t":"not to use","ko":"not to V 형태 not to use(사용하지 않도록; 원형 use: 사용하다)","why":""}],"a":2,"e":"==encourage(권장하다) + 목적어 + to V==에서 부정은 ==to V 앞에 not==을 붙여서 not to V예요. 그래서 'not to use(원형 use: 사용하다)'가 맞아요. 뒤의 'but to try(대신 시도해 보라고)'와 ==not to V / but to V==로 짝을 이뤄요. 노트 박스에 적어 둔 그대로예요.","k":"자치회의 고문 교사인 그녀는 그들에게 ==익숙한 투표 방법을 사용하지 말고 대신 다른 것을 시도해 보라고== 권장했다.","m":"Akers 선생님의 조언 = ==익숙한 방법 말고 다른 방법을 써 보라==. 그래서 세 가지 투표 방식을 시도하게 돼요.","src":{"l":"3과 좌본문우해석 9번","h":"../L3/jwa.html"}},{"t":"g","w":"수업노트 2쪽 · 노트: give의 수동태 (be given + 직접목적어)","s":"Each of the 20 council members ___ a voting slip and instructed to write down the options in order of preference.","q":"빈칸에 알맞은 것은?","o":[{"t":"was given","ko":"수동태 was given(받았다, 주어졌다; 원형 give: 주다)","why":""},{"t":"gave","ko":"과거형 gave(주었다; 원형 give: 주다)","why":"gave는 능동이라 '20명이 투표용지를 주었다'가 돼요. 실제로는 구성원들이 투표용지를 받는 쪽이라 맞지 않아요."},{"t":"was given to","ko":"was given to(~에게 주어졌다)","why":"be given 뒤에는 받은 것(a voting slip)이 바로 와요. to 뒤에는 받는 사람이 와야 하는데 a voting slip(투표용지)은 사람이 아니에요."}],"a":0,"e":"'give(주다) + 사람 + 물건'(4형식)의 수동태는 사람을 주어로 써서 ==사람 + was given + 물건==이 돼요. 그래서 'Each of the 20 council members ==was given== a voting slip(투표용지)'이고, 뒤의 '(was) instructed(지시를 받았다; 원형 instruct: 지시하다)'가 and로 이어져요. 노트에 '간목 → 주어, be given + 직목'이라고 적어 둔 자리예요.","k":"20명의 자치회 구성원들 각각은 ==투표용지를 받았고== 선택지를 선호하는 순서대로 적으라는 지시를 받았다.","m":"투표용지를 받음 → ==선호하는 순서대로== 적음. 예) 1순위 자선 콘서트, 2순위 빵 바자회, 3순위 미술 전시회 = ==CBA==.","src":{"l":"3과 좌본문우해석 13번","h":"../L3/jwa.html"}},{"t":"v","w":"수업노트 1쪽 · 노트: conflicting 상충하다","s":"Their three options were an art show, a bake sale, and a charity concert, but there were {conflicting} opinions.","q":"밑줄 친 말과 뜻이 가장 가까운 것은?","o":[{"t":"similar","ko":"비슷한","why":"conflicting은 '서로 부딪히는'이라는 뜻이라 similar(비슷한)와 반대예요. 의견이 비슷했다면 투표까지 갈 필요가 없었어요."},{"t":"opposing","ko":"서로 반대되는, 대립하는","why":""},{"t":"helpful","ko":"도움이 되는","why":"의견들이 도움이 되었다는 얘기가 아니에요. 서로 달라서 하나로 모이지 않았다는 뜻이에요."},{"t":"secret","ko":"비밀의","why":"의견이 비밀이었다는 얘기가 아니에요. 공개적으로 서로 갈렸어요."}],"a":1,"e":"conflicting(원형 conflict: 충돌하다)은 '서로 부딪히는, 상충하는'이라는 뜻이에요. 유의어는 ==opposing(서로 반대되는)==이고 반의어는 similar(비슷한)예요. 이렇게 유의어·반의어로 바꿔 묻기 좋은 어휘예요. 세 선택지에 대한 의견이 갈려서 결국 투표(put it to a vote)로 정하게 돼요.","k":"그들의 세 가지 선택지는 미술 전시회, 빵 바자회, 자선 콘서트였지만 ==상충하는 의견들==이 있었다.","m":"의견이 갈림(conflicting) → ==그래서 투표로 정하기로 해요==.","src":{"l":"3과 좌본문우해석 7번","h":"../L3/jwa.html"}},{"t":"c","w":"수업노트 2쪽 · 노트: 핵심 요약 (A · B · C)","s":"A  ·  B  ·  C","q":"글에서 투표용지에 쓴 글자와 모금 행사의 짝으로 맞는 것은?","o":[{"t":"A = 빵 바자회, B = 미술 전시회, C = 자선 콘서트","ko":"","why":"빵 바자회(bake sale)는 B예요. A는 art show(미술 전시회)로 표시돼요."},{"t":"A = 자선 콘서트, B = 빵 바자회, C = 미술 전시회","ko":"","why":"자선 콘서트(charity concert)는 C예요. 뒤에서 FPTP 방식의 승자가 되는 것도 C예요."},{"t":"A = 미술 전시회, B = 빵 바자회, C = 자선 콘서트","ko":"","why":""}],"a":2,"e":"각 행사에 글자를 붙여서(each possible event was given a letter) ==art show(미술 전시회) = A, bake sale(빵 바자회) = B, charity concert(자선 콘서트) = C==로 표시해요. 이 글자를 알아야 뒤에 나오는 ==A, B, C의 승패 이야기==를 쉽게 따라갈 수 있어요.","k":"‘미술 전시회’는 글자 A로 표시되었고, 글자 B는 ‘빵 바자회’를 나타냈으며, C는 ‘자선 콘서트’를 의미했다. → ==A 미술 전시회 · B 빵 바자회 · C 자선 콘서트==","m":"==A 미술 · B 빵 · C 자선==. 이 글자가 뒤에서 승자 이야기에 계속 나와요.","src":{"l":"3과 좌본문우해석 12번","h":"../L3/jwa.html"}}]},{"id":"l3-2","sec":"g3","name":"3과 (2)","sub":"세 가지 투표 방식 · 방식마다 달라진 승자","wrap":["FPTP(단순 다수결) = 1지망 표가 가장 많은 선택지가 승리, 가장 간단하지만 과반수 지지 없이도 이길 수 있음 (자선 콘서트 8표 = 40%)","AV(대안 투표) = 50%를 넘는 선택지가 없으면 꼴찌 탈락 후 2지망대로 표 재분배, 빵 바자회 승리 / 약점: 2지망 표가 1지망 표보다 영향력이 커질 수 있음","콩도르세 = 선택지를 둘씩 짝지어 선호도 비교, 미술 전시회가 모두 이겨 승자 / 약점: 복잡하고 승자를 못 가릴 수도 있음","결론: 완벽한 투표 방식은 없고 모두 장단점이 있음, 목적은 더 나은 의사 결정","시험 포인트: whichever 단수 취급 / neither A nor B (B에 일치) / with + 명사 + 분사 / allow + O + to V / A be preferred to B"],"items":[{"t":"g","w":"수업노트 3쪽 · 노트: whichever = 어떤 것이든 (단수 취급)","s":"Voters are given several options, and {whichever} ___ the most first-preference votes wins.","q":"빈칸에 알맞은 것은?","o":[{"t":"get","ko":"복수 동사 get(얻다)","why":"whichever는 '어느 것이든 (하나)'라서 단수로 받아요. 선택지가 여러 개라고 복수 동사를 쓰면 틀려요."},{"t":"gets","ko":"단수 동사 gets(원형 get: 얻다)","why":""},{"t":"getting","ko":"-ing형 getting(얻는 것)","why":"whichever 뒤에는 진짜 동사가 필요해요. -ing만 있으면 이 절의 동사가 없어서 문장이 완성되지 않아요."}],"a":1,"e":"==whichever(어느 것이든)==는 '여러 선택지 중 어느 하나'를 가리켜서 ==단수로 취급==해요. 그래서 동사도 ==gets(원형 get: 얻다)==예요. 노트의 '어떤 것이든 + 단수 취급'이 바로 이 자리예요. 'whichever gets the most first-preference votes(1지망 표를 가장 많이 얻는 것은 어느 것이든)'가 통째로 wins(이긴다)의 주어예요.","k":"투표자들에게는 여러 가지 선택지가 주어지고, ==어떤 것이든 1지망 표를 가장 많이 얻은 것이== 이긴다.","m":"FPTP = ==1지망 표 최다 = 승리==. 세 방식 중 가장 간단해요.","src":{"l":"3과 좌본문우해석 18번","h":"../L3/jwa.html"}},{"t":"g","w":"수업노트 3쪽 · 노트: neither A nor B (B에 수일치)","s":"{Neither the second nor third preference} ___ at all, so they are ignored.","q":"빈칸에 알맞은 것은?","o":[{"t":"matter","ko":"복수 동사 matter(중요하다)","why":"neither A nor B는 동사를 ==B에 맞춰요==. B인 third preference(3지망)는 단수라서 복수 동사는 틀려요. 'second와 third 둘이니까 복수'라고 생각하기 쉬운 함정이에요."},{"t":"mattering","ko":"-ing형 mattering(중요한 것)","why":"주어 다음에 진짜 동사가 필요해요. -ing만 쓰면 문장의 동사가 없어요."},{"t":"matters","ko":"단수 동사 matters(원형 matter: 중요하다)","why":""}],"a":2,"e":"==neither A nor B==는 'A도 B도 아닌'이라는 뜻이고, 동사는 ==B에 수를 일치==시켜요. B는 third preference(3지망) 하나라서 단수 동사 ==matters(원형 matter: 중요하다)==예요. 뒤의 'so they are ignored(그래서 그것들은 무시된다)'에서 they는 2지망과 3지망 둘을 가리켜요.","k":"2지망도 3지망도 ==둘 다 전혀 중요하지 않으므로== 그것들은 무시된다.","m":"FPTP에서는 ==1지망 표만 세요==. 2지망·3지망은 무시돼요.","src":{"l":"3과 좌본문우해석 19번","h":"../L3/jwa.html"}},{"t":"g","w":"수업노트 4쪽 · 노트: with + 명사 + 분사","s":"Option A, the art show, received the fewest first-preference votes, with {only 5 council members} ___ for it.","q":"빈칸에 알맞은 것은?","o":[{"t":"voted","ko":"과거분사 voted(투표된)","why":"5명의 구성원은 투표를 하는 쪽이에요. 과거분사는 '투표를 당한'이라는 수동의 뜻이라 맞지 않아요."},{"t":"voting","ko":"현재분사 voting(투표하면서; 원형 vote: 투표하다)","why":""},{"t":"to vote","ko":"to부정사 to vote(투표하기 위해)","why":"with + 명사 뒤에는 '~한 채로'를 나타내는 분사가 와요. to vote는 '투표하려고'라는 목적이 돼서 '5명이 투표한 상태'라는 뜻과 달라요."}],"a":1,"e":"==with + 명사 + 분사==는 '~가 …한 채로, …하면서'라는 뜻이에요. 5명의 구성원이 A에 '투표하는' 능동 관계라서 ==현재분사 voting(원형 vote: 투표하다)==이 와요. 노트에 '명사 / 분사'로 나눠 표시한 곳이에요.","k":"미술 전시회인 선택지 A는 가장 적은 1지망 표를 받았다, ==오직 5명의 자치회 구성원만 그것에 투표하면서==.","m":"A(미술 전시회) = ==1지망이 5표로 꼴찌==. 그래서 AV 방식 1차에서 ==탈락==해요.","src":{"l":"3과 좌본문우해석 32번","h":"../L3/jwa.html"}},{"t":"v","w":"수업노트 4쪽 · 노트: eliminated 제거하다","s":"Therefore, option A was {eliminated}, and the 5 council members' votes were redistributed based on their second preferences.","q":"밑줄 친 말과 뜻이 가장 가까운 것은?","o":[{"t":"chosen","ko":"선택된","why":"A는 1지망 표가 가장 적어서 빠진 거예요. 뽑힌 게 아니라 반대예요."},{"t":"added","ko":"더해진","why":"A를 더하는 게 아니라 A를 빼고, A에 던진 표를 다른 선택지로 나눠 주는 거예요."},{"t":"removed","ko":"제거된(원형 remove: 제거하다)","why":""},{"t":"counted","ko":"집계된","why":"표를 센다는 뜻이 아니에요. 집계는 이미 한 상태에서 꼴찌 선택지를 뺀다는 얘기예요."}],"a":2,"e":"eliminate(제거하다, 탈락시키다)의 과거분사 eliminated는 ==remove(제거하다)==와 비슷한 말이에요. AV 방식에서는 ==1지망 표가 가장 적은 선택지를 탈락==시키고, 그 표를 2지망에 따라 다른 선택지에 나눠 줘요(redistributed, 원형 redistribute: 재분배하다). 그래서 A의 5표 중 4표는 B로, 1표는 C로 가요.","k":"따라서 선택지 A는 ==제거되었고==, 5명의 자치회 구성원들의 표가 그들의 두 번째 선호도에 따라 ==재분배되었다==.","m":"AV 순서: ① 50% 넘는 선택지가 없음 ② ==꼴찌(A) 탈락== ③ 그 표를 ==2지망대로 재분배== → B 11표, C 9표.","src":{"l":"3과 좌본문우해석 33번","h":"../L3/jwa.html"}},{"t":"g","w":"수업노트 4쪽 · 노트: allow + O + to V","s":"It sometimes {allows} second-preference votes ___ a greater influence than first-preference votes.","q":"빈칸에 알맞은 것은?","o":[{"t":"having","ko":"-ing형 having(가지는 것)","why":"allow + 목적어 뒤에는 -ing가 아니라 to V가 와요."},{"t":"to have","ko":"to부정사 to have(가지도록; 원형 have: 가지다)","why":""},{"t":"have","ko":"동사원형 have(가지다)","why":"allow는 let처럼 원형을 쓰는 동사가 아니에요. allow + 목적어 뒤에는 to V를 써야 해요."}],"a":1,"e":"==allow(허락하다, ~하게 해 주다) + 목적어 + to V==가 기본 형태예요. 그래서 'allows second-preference votes ==to have==(2지망 표가 가지도록 허용한다)'가 돼요. 같은 뜻의 let(~하게 해 주다)은 to 없이 동사원형을 쓰니까 구분해 두세요.","k":"그것(AV 방식)은 때때로 ==2지망 표가 1지망 표보다 더 큰 영향력을 가지게 한다==.","m":"AV의 약점 = 때로 ==2지망 표가 1지망 표보다 영향력이 큼==. 이번에는 빵 바자회(B)가 2지망 표 덕에 이겼어요.","src":{"l":"3과 좌본문우해석 38번","h":"../L3/jwa.html"}},{"t":"g","w":"수업노트 5쪽 · 노트: prefer A to B / A be preferred to B","s":"As option A, the art show, {was preferred} ___ both of the other options, it would be considered the winner.","q":"빈칸에 알맞은 것은?","o":[{"t":"than","ko":"than(~보다)","why":"prefer는 비교급이 아니라서 than을 쓰지 않아요. prefer A to B(B보다 A를 선호하다)처럼 to를 써요."},{"t":"of","ko":"of(~의)","why":"of로는 '~보다 선호되다'라는 비교의 뜻이 만들어지지 않아요."},{"t":"to","ko":"전치사 to(~보다)","why":""}],"a":2,"e":"==prefer A to B(B보다 A를 선호하다)==의 수동은 ==A be preferred to B(A가 B보다 선호되다)==예요. 그래서 'was preferred ==to== both of the other options(나머지 두 선택지보다 선호되었다)'가 맞아요. ==than을 쓰지 않는 것이 함정==이에요. 참고로 뒤쪽에 나오는 'preferred over the others'처럼 over를 쓰기도 한다는 점도 알아 두세요.","k":"미술 전시회인 선택지 A가 ==나머지 두 선택지보다 더 선호되었으므로== 그것은 승자로 간주될 것이었다.","m":"콩도르세 = ==두 선택지씩 짝지어 선호도 비교==. A가 B도 C도 이겨서 ==A가 승자==예요.","src":{"l":"3과 좌본문우해석 48번","h":"../L3/jwa.html"}},{"t":"v","w":"수업노트 6쪽 · 노트: flawless 완벽한","s":"No voting system is {flawless} or clearly superior to another.","q":"밑줄 친 말과 뜻이 가장 가까운 것은?","o":[{"t":"faulty","ko":"결함이 있는","why":"flawless는 flaw(결함) + less(없는)라서 '결함 없는'이에요. faulty는 정반대 뜻이에요."},{"t":"popular","ko":"인기 있는","why":"인기와는 관계없는 말이에요. flawless는 '흠이 없는'이라는 뜻이에요."},{"t":"simple","ko":"간단한","why":"simple은 '간단한'이라는 뜻이라 '흠이 없는'과 달라요. 흠이 없다는 것과 간단하다는 것은 별개예요."},{"t":"perfect","ko":"완벽한","why":""}],"a":3,"e":"flawless는 ==flaw(결함) + less(없는)==라서 '흠이 없는, 완벽한'이에요. 유의어는 ==perfect(완벽한)==이고 반의어는 faulty(결함이 있는)예요. 이 문장은 '어떤 투표 시스템도 완벽하지 않다'는 결론이라서 뒤의 pros and cons(장단점) 이야기로 이어져요.","k":"어떤 투표 시스템도 ==완벽하지 않으며== 다른 시스템보다 명백히 우수하지도 않다.","m":"결론: 투표 방식은 ==모두 장단점이 있어요==. 완벽한 방식은 없어요.","src":{"l":"3과 좌본문우해석 56번","h":"../L3/jwa.html"}},{"t":"c","w":"수업노트 3~6쪽 · 노트: 방식별 결과 정리","s":"FPTP  ·  AV  ·  Condorcet","q":"세 가지 투표 방식의 승자를 순서대로 맞게 짝지은 것은?","o":[{"t":"FPTP: 미술 전시회(A) → AV: 빵 바자회(B) → 콩도르세: 자선 콘서트(C)","ko":"","why":"미술 전시회(A)는 FPTP에서 5표로 꼴찌였어요. 콩도르세에서는 A가 나머지 둘을 모두 이겨 승자가 돼요."},{"t":"FPTP: 자선 콘서트(C) → AV: 빵 바자회(B) → 콩도르세: 미술 전시회(A)","ko":"","why":""},{"t":"FPTP: 빵 바자회(B) → AV: 자선 콘서트(C) → 콩도르세: 미술 전시회(A)","ko":"","why":"FPTP는 1지망 표만 세서 8표를 받은 C(자선 콘서트)가 이겨요. 빵 바자회는 AV에서 2지망 표를 더해 이겨요."}],"a":1,"e":"방식마다 승자가 달랐다는 게 이 글의 핵심이에요(the winner differed with each method). ==FPTP는 1지망 표 최다인 C, AV는 2지망 표를 합쳐서 B, 콩도르세는 일대일 비교에서 모두 이긴 A==예요. 그래서 학생들은 결국 ==콩도르세 방식==을 고르기로 해요. 각 선택지를 다른 선택지와 직접 비교하는 아이디어가 마음에 들었기 때문이에요.","k":"모든 방식이 하나의 선택지를 가리켜 자치회의 선택을 더 쉽게 만드는 대신, ==각 방식마다 승자가 달랐다==.","m":"==C → B → A==: 방식을 바꾸니 승자가 바뀌었어요. 학생 자치회의 최종 선택 = ==콩도르세 방식==.","src":{"l":"3과 좌본문우해석 21 · 36 · 53번","h":"../L3/jwa.html"}}]},{"id":"l4-1","sec":"g4","name":"4과 (1)","sub":"노트북과 전자 쓰레기 · 수리할 권리 운동","wrap":["Liz가 노트북을 떨어뜨림 → 수리는 비싸고 오래 걸려 버리고 싶지만, 버리면 전자 쓰레기(e-waste) 문제에 기여하게 됨","전자 쓰레기 = 버려진 전자 장치와 전기 기기, 납 같은 유독 물질 때문에 건강·환경에 위험, 2021년 5,740만 톤으로 2014년보다 37% 증가, 2030년에는 두 배 예측","기기를 버리는 이유: 수리하기에 너무 어려움 (분해가 어려움 · 공식 서비스 센터만 이용 · 일부러 어렵게 설계 · 설명서와 부품을 구하기 힘듦)","해결 방향: 수리할 권리 운동 = 정보 공개 · 부품과 도구 제공 · 소프트웨어 설치를 막는 행위 금지 · 수리하기 쉬운 설계","시험 포인트: seem like + 명사 / will be + -ing / too ~ to V / require that + (should) 동사원형 / be being p.p."],"items":[{"t":"g","w":"수업노트 7쪽 · 노트: seem like + 명사(구)","s":"In this case, getting rid of the old one and purchasing a new one might seem ___ a more reasonable option.","q":"빈칸에 알맞은 것은?","o":[{"t":"to","ko":"to(~로, ~에게)","why":"seem to 뒤에는 동사원형이 와야 해요. 뒤에 a more reasonable option(더 합리적인 선택)처럼 명사구만 있으면 seem to는 쓸 수 없어요."},{"t":"like","ko":"전치사 like(~처럼, ~같은)","why":""},{"t":"as","ko":"as(~로서)","why":"seem 뒤에 as를 바로 쓰는 표현은 없어요. '마치 ~인 것 같다'는 seem as if로 써야 해요."}],"a":1,"e":"==seem like + 명사(구)==는 '~인 것 같다, ~처럼 보인다'는 뜻이에요. 그래서 'might seem ==like== a more reasonable option(더 합리적인 선택처럼 보일 수 있다)'이 돼요. 뒤에 명사가 오면 like를 떠올리고, ==seem to + 동사원형==과 구분하세요. 이 문장의 주어는 'getting rid of ~ and purchasing ~(버리고 사는 것)'이라는 동명사구예요.","k":"이 경우에 ==오래된 것은 버리고 새것을 구입하는 것이== 더 합리적인 선택처럼 보일 수 있다.","m":"Liz의 고민: 노트북이 5년 됐고 수리는 비쌈 → ==버리고 새로 사는 게 합리적으로 보임==. 하지만 바로 다음 문장에서 반전이 나와요.","src":{"l":"4과 좌본문우해석 ❶ 문단 6번","h":"../L4/jwa.html"}},{"t":"g","w":"수업노트 7쪽 · 노트: 미래진행형 (will be + 현재분사), contribute to","s":"If Liz throws her laptop in the trash, she will be ___ to a serious problem: e-waste.","q":"빈칸에 알맞은 것은?","o":[{"t":"contributed","ko":"과거분사 contributed(기여된)","why":"will be + p.p.는 수동태예요. Liz가 직접 문제에 기여하는 능동의 뜻과 맞지 않아요."},{"t":"contribute","ko":"동사원형 contribute(기여하다)","why":"will be 뒤에는 동사원형이 올 수 없어요. 미래진행형은 will be + -ing 형태예요."},{"t":"contributing","ko":"현재분사 contributing(기여하는; 원형 contribute: 기여하다)","why":""}],"a":2,"e":"==will be + -ing(미래진행형)==은 '~하고 있을 것이다'라는 뜻이에요. ==contribute to(~에 기여하다, ~의 원인이 되다)==의 to는 전치사라서 'will be contributing to a serious problem(심각한 문제에 기여하게 될 것이다)'이 돼요. 여기서 기여는 ==문제를 키우는 쪽==이에요.","k":"만약 Liz가 노트북을 쓰레기통에 버린다면, 그녀는 ==전자 쓰레기라는 심각한 문제에 기여하게 될== 것이다.","m":"노트북을 그냥 버리면 → ==전자 쓰레기(e-waste) 문제를 키우는 것==. 여기서 글의 주제가 시작돼요.","src":{"l":"4과 좌본문우해석 ❶ 문단 8번","h":"../L4/jwa.html"}},{"t":"g","w":"수업노트 8쪽 · 노트: too + 형용사 + to V","s":"One reason many people dispose of their damaged devices is that they are {too difficult to repair}.","q":"밑줄 친 부분과 뜻이 같은 것은?","o":[{"t":"so difficult that they can be repaired","ko":"너무 어려워서 수리될 수 있다","why":"too ~ to V는 '너무 ~해서 …할 수 없다'는 부정의 뜻이에요. can(~할 수 있다)을 쓰면 반대 뜻이 돼요."},{"t":"difficult enough to be repaired","ko":"수리될 만큼 충분히 어렵다","why":"enough to V는 '~할 만큼 충분히'라는 뜻이에요. 수리하지 못한다는 too ~ to V의 핵심과 달라요."},{"t":"so difficult that they cannot be repaired","ko":"너무 어려워서 수리될 수 없다","why":""}],"a":2,"e":"==too + 형용사 + to V==는 '==너무 ~해서 …할 수 없다=='라는 뜻이에요. 'too difficult to repair'는 '수리하기에 너무 어려운 → 수리할 수 없을 정도로 어려운'이에요. ==so ~ that ... cannot==으로 바꿔 쓸 수 있어요. 노트의 '~하기에 너무 ~한[하게]'가 이 뜻이에요.","k":"많은 사람이 고장 난 장치들을 버리는 한 가지 이유는 그것들이 ==수리하기에 너무 어렵기== 때문이다.","m":"버리는 이유 = ==수리가 너무 어려워서==. 분해가 어렵거나 공식 서비스 센터에서만 고칠 수 있는 경우가 많아요.","src":{"l":"4과 좌본문우해석 ❸ 문단 1번","h":"../L4/jwa.html"}},{"t":"g","w":"수업노트 8쪽 · 노트: (should) 생략 수동태 (be p.p.)","s":"its manufacturer may {require} that it ___ brought to an official service center to be fixed.","q":"빈칸에 알맞은 것은?","o":[{"t":"is","ko":"현재형 is(~이다)","why":"require(요구하다) 뒤의 that절에는 ==should가 생략된 동사원형==이 와요. 주어가 it이어도 is로 바꾸지 않아요."},{"t":"be","ko":"동사원형 be(~되다)","why":""},{"t":"was","ko":"과거형 was(~였다)","why":"that절의 동사는 시제를 맞추는 게 아니라 동사원형이에요. was는 틀려요."}],"a":1,"e":"==require(요구하다) + that + 주어 + (should) + 동사원형==이에요. 장치(it)는 가져와지는 쪽이라 수동태가 되어 ==(should) be brought(가져와져야 한다; 원형 bring: 가져오다)==가 돼요. 노트에 '(should) 생략 수동태(be p.p.)'라고 적힌 바로 그 자리예요. 요구·주장·제안·명령 동사 뒤에서 자주 나와요.","k":"그 제조사가 ==그것(장치)을 고치려면 공식 수리소로 가져올 것을 요구==할 수도 있다.","m":"수리를 어렵게 하는 이유 ① 분해하기 어려움 ② ==공식 서비스 센터로만 가져오라고 요구==함.","src":{"l":"4과 좌본문우해석 ❸ 문단 2번","h":"../L4/jwa.html"}},{"t":"g","w":"수업노트 8쪽 · 노트: 현재진행 수동태 (are being made)","s":"For this reason, efforts ___ to address this problem, most of which are focused on making products easier to repair.","q":"빈칸에 알맞은 것은?","o":[{"t":"have being made","ko":"have being made","why":"have being은 문법에 맞지 않는 형태예요. 진행 수동은 be동사 + being + p.p.로 써요."},{"t":"are making","ko":"현재진행 능동태 are making(만들고 있다)","why":"efforts(노력)는 스스로 무언가를 만드는 쪽이 아니라 '이루어지는' 쪽이에요. 능동이면 뜻이 맞지 않아요."},{"t":"are being made","ko":"현재진행 수동태 are being made(이루어지고 있다; 원형 make: 만들다, 하다)","why":""}],"a":2,"e":"'노력이 ==이루어지고 있다=='는 ==현재진행 수동태(be동사 + being + p.p.)==예요. efforts(노력)는 이루어지는 대상이라 ==are being made==가 맞아요. 뒤의 ==most of which==는 '그 노력들 중 대부분'이라는 뜻으로, ==접속사 + 대명사(and most of them)==를 한 번에 하는 관계대명사예요.","k":"이러한 이유로 이 문제를 다루기 위한 ==노력이 이루어지고 있는데==, 이 중 대부분은 제품들을 수리하기 더 쉽게 만드는 것에 중점을 두고 있다.","m":"전자 쓰레기 대책의 중심 = ==제품을 수리하기 쉽게 만들기==. 그 대표가 수리할 권리 운동이에요.","src":{"l":"4과 좌본문우해석 ❷ 문단 7번","h":"../L4/jwa.html"}},{"t":"v","w":"수업노트 8쪽 · 노트: dispose of ~을 버리다","s":"One reason many people {dispose of} their damaged devices is that they are too difficult to repair.","q":"밑줄 친 말과 뜻이 가장 가까운 것은?","o":[{"t":"fix","ko":"고치다","why":"고치려는 게 아니라 버린다는 얘기예요. fix는 바로 뒤의 repair(수리하다)와 같은 말이라 반대 방향이에요."},{"t":"borrow","ko":"빌리다","why":"빌린다는 뜻이 아니에요. 고장 난 장치를 처분한다는 뜻이에요."},{"t":"throw away","ko":"버리다","why":""},{"t":"collect","ko":"모으다","why":"모으는 것이 아니라 버리는 것이에요. e-waste(전자 쓰레기)는 버려진 기기를 말해요."}],"a":2,"e":"dispose of(~을 버리다, 처분하다)는 ==throw away(버리다)==와 같은 말이에요. 같은 글의 ==get rid of(~을 제거하다, 없애다)==, 그리고 discarded(원형 discard: 버리다)도 비슷한 뜻이니 한 묶음으로 외워 두세요. 모두 전자 쓰레기 이야기의 출발점이 되는 말이에요.","k":"많은 사람이 고장 난 장치들을 ==버리는== 한 가지 이유는 그것들이 수리하기에 너무 어렵기 때문이다.","m":"버린다 = dispose of = throw away = get rid of = discard. ==전자 쓰레기가 늘어나는 출발점==이에요.","src":{"l":"4과 좌본문우해석 ❸ 문단 1번","h":"../L4/jwa.html"}},{"t":"c","w":"수업노트 9쪽 · 노트: 핵심 요약 (수리할 권리 운동)","s":"right-to-repair movement","q":"수리할 권리 운동이 요구하는 내용이 아닌 것은?","o":[{"t":"제품에 대한 정보를 모두가 이용할 수 있게 하기","ko":"","why":"요구 내용이에요. 첫 번째 요구가 정보 공개(make information about their products available to everyone)예요."},{"t":"제조사가 제품 가격을 낮추도록 법으로 정하기","ko":"","why":""},{"t":"수리에 필요한 부품과 도구를 누구나 구할 수 있게 하기","ko":"","why":"요구 내용이에요. 두 번째 요구가 수리에 필요한 부품과 도구를 구할 수 있게 하는 것(obtain the parts and tools)이에요."}],"a":1,"e":"수리할 권리 운동의 요구는 네 가지예요. ==① 제품 정보 공개 ② 부품과 도구를 구할 수 있게 하기 ③ 소비자가 장치에 소프트웨어를 설치하지 못하게 막는 행위 금지 ④ 수리하기 쉬운 설계==예요. 제품 ==가격을 낮추라는 요구는 어디에도 없어요==. 노트 요약 칸에 적힌 '정보 공개, 부품·도구 제공, 수리하기 쉬운 설계'를 떠올려 보세요.","k":"소비자의 권리를 보호하기 위해 수리할 권리 운동은 ==네 가지를 요구한다==. 첫 번째로 회사들은 그들의 제품에 대한 정보를 모두가 이용할 수 있게 해야 한다.","m":"수리할 권리 = 소비자가 ==직접 고치거나 기술자에게 맡길 권리==를 법으로 지키자는 운동. 요구 네 가지: ==정보 · 부품과 도구 · 소프트웨어 설치 · 쉬운 설계==.","src":{"l":"4과 좌본문우해석 ❹ 문단 1~4번","h":"../L4/jwa.html"}}]},{"id":"l4-2","sec":"g4","name":"4과 (2)","sub":"수리 가능성 지수 · 수리 카페 · 지속 가능한 미래","wrap":["수리 가능성 지수(프랑스, 2021년 1월): 0~10점 + 색 라벨로 수리 쉬운 정도 표시 → 소비자는 정보에 근거해 선택, 제조사는 수리하기 쉬운 제품 생산 → 전자 쓰레기 감소","지수의 영향은 프랑스 밖으로 퍼질 가능성 (프랑스 시장에서 팔려면 모든 회사가 라벨 필요)","수리 카페: 2009년 암스테르담 첫 개점 → 무료 모임 공간 + 자원봉사 전문가 → 30개국 이상으로 확산, 수리 지식 공유와 기기 수명 연장","결말: 수리가 일상인 세상이라면 Liz도 부품을 직접 주문하거나 수리 카페를 찾았을 것, 함께 노력하면 가능한 지속 가능한 미래","시험 포인트: let + O + 동사원형 / A as well as B / such + a(n) + 명사 + that / make + O + O.C"],"items":[{"t":"g","w":"수업노트 10쪽 · 노트: let + O + 동사원형","s":"the index {lets} consumers ___ how easily the product can be repaired before they purchase it.","q":"빈칸에 알맞은 것은?","o":[{"t":"to see","ko":"to부정사 to see(보기 위해)","why":"let은 사역동사라서 목적어 뒤에 to 없이 동사원형을 써요. to see는 틀려요. 앞에서 배운 allow + 목적어 + to V와 헷갈리지 마세요."},{"t":"seeing","ko":"-ing형 seeing(보는 것)","why":"let + 목적어 뒤에는 -ing가 아니라 동사원형이 와요."},{"t":"see","ko":"동사원형 see(보다, 알다)","why":""}],"a":2,"e":"==let + 목적어 + 동사원형==은 '목적어가 …하게 해 주다'예요. ==let(사역동사)은 to 없이 동사원형==을 써요. 그래서 'lets consumers ==see==(소비자들이 알 수 있게 해 준다)'가 맞아요. 앞에서 본 ==allow + 목적어 + to V==와 헷갈리지 않게 구분하세요.","k":"그 지수는 소비자들이 ==그 제품이 얼마나 쉽게 수리될 수 있는지 구입하기 전에 알 수 있게 해 준다==.","m":"수리 가능성 지수(repairability index) = 사기 전에 ==수리가 얼마나 쉬운지 알려 주는 점수와 색 라벨==.","src":{"l":"4과 좌본문우해석 ❺ 문단 2번","h":"../L4/jwa.html"}},{"t":"g","w":"수업노트 10쪽 · 노트: A as well as B (B뿐만 아니라 A도)","s":"Using a score ranging from 0 to 10, ___ a color-coded system, the index lets consumers see how easily the product can be repaired.","q":"빈칸에 알맞은 것은?","o":[{"t":"as well","ko":"또한, 역시","why":"as well은 문장 끝에 붙는 부사라서 뒤에 명사구(a color-coded system)를 이끌지 못해요."},{"t":"as good as","ko":"~나 다름없는","why":"as good as는 '거의 ~나 마찬가지인'이라는 뜻이라 문맥과 맞지 않아요."},{"t":"as well as","ko":"~뿐만 아니라, ~도","why":""}],"a":2,"e":"==A as well as B==는 '==B뿐만 아니라 A도=='라는 뜻이에요. ==as well as 뒤에는 명사(구)==가 이어져요. 'Using a score(점수를 사용하는 것) ==as well as== a color-coded system(색으로 구분하는 시스템)'으로 쓰였어요. 규칙대로면 '색상 시스템뿐만 아니라 점수도'이고, 교과서 해석처럼 '점수와 색상 시스템 둘 다'로 읽어도 같은 뜻이에요. 참고로 같은 글의 'in Europe as well(유럽에서도)'처럼 as well은 문장 끝에 붙는 '또한'이에요.","k":"0에서 10 사이의 점수를 사용하고 ==색상으로 표시되는 시스템도== 사용하여, 그 지수는 소비자들이 그 제품이 얼마나 쉽게 수리될 수 있는지 알 수 있게 해 준다.","m":"수리 가능성 지수 = ==점수(0~10) + 색 라벨 둘 다==로 보여 줘요.","src":{"l":"4과 좌본문우해석 ❺ 문단 2번","h":"../L4/jwa.html"}},{"t":"c","w":"수업노트 10쪽 · 노트: 핵심 요약 (수리 가능성 지수)","s":"repairability index","q":"프랑스의 수리 가능성 지수에 대한 설명으로 알맞은 것은?","o":[{"t":"점수가 높고 빨간 라벨이면 수리가 쉽고, 점수가 낮고 초록 라벨이면 수리가 어렵다","ko":"","why":"거꾸로예요. 본문은 밝은 빨간색 라벨의 낮은 숫자는 수리가 어렵다는 뜻이고, 초록색 라벨의 높은 숫자는 수리가 쉽다는 뜻이라고 해요."},{"t":"소비자가 아니라 제조사만 볼 수 있는 내부 점수이다","ko":"","why":"지수의 목적 중 하나가 소비자들이 구입 전에 수리가 쉬운지 알고 정보에 근거해 결정하게 하는 거예요."},{"t":"점수가 낮고 빨간 라벨이면 수리가 어렵고, 점수가 높고 초록 라벨이면 수리가 쉽다","ko":"","why":""}],"a":2,"e":"수리 가능성 지수는 ==0~10점 점수와 색 라벨==로 수리가 쉬운지 보여 줘요. ==낮은 숫자 + 빨간 라벨 = 수리 어려움, 높은 숫자 + 초록 라벨 = 수리 쉬움==이에요. 효과는 두 가지로, 소비자는 정보에 근거해 고를 수 있고(informed decisions) 제조사는 제품을 수리하기 쉽게 만들도록 장려돼요. 그 결과 전자 쓰레기가 줄고 지속 가능한 사회로 가요.","k":"밝은 빨간색 라벨의 낮은 숫자는 그 제품을 수리하는 것이 ==어려울 것임을 의미==하는 데 반해, 초록색 라벨의 높은 숫자는 그 제품이 ==수리하기 쉽다는 것을 나타낸다==.","m":"2021년 1월 프랑스 = 수리 가능성 지수 법안 통과. ==색으로 수리 쉬운 정도를 보여 줌 → 전자 쓰레기 ↓, 지속 가능 사회 ↑==.","src":{"l":"4과 좌본문우해석 ❺ 문단 1번","h":"../L4/jwa.html"}},{"t":"v","w":"수업노트 11쪽 · 노트: anticipate 기대하다, 예상하다","s":"If the index is successful, we can {anticipate} seeing more countries around the world following France's innovative lead.","q":"밑줄 친 말과 뜻이 가장 가까운 것은?","o":[{"t":"regret","ko":"후회하다","why":"후회한다는 뜻이 아니에요. 지수가 성공하면 더 많은 나라가 따라 하길 바라는 긍정적인 내용이에요."},{"t":"expect","ko":"기대하다, 예상하다","why":""},{"t":"avoid","ko":"피하다","why":"피한다는 뜻이 아니에요. 더 많은 나라가 프랑스를 따르는 모습을 기대한다는 내용이에요."},{"t":"forget","ko":"잊다","why":"잊는다는 뜻이 아니에요. 앞으로 일어날 일을 미리 그려 본다는 뜻이에요."}],"a":1,"e":"anticipate(기대하다, 예상하다)는 ==expect(기대하다, 예상하다)==와 비슷한 말이에요. 바로 앞 문단에도 'France can ==expect== to make a transition(프랑스는 변화할 것을 기대할 수 있다)'이 나와요. 같은 글에서 두 단어가 짝으로 쓰이니 함께 외워 두세요.","k":"만약 이 지수가 성공적이라면 우리는 ==전 세계의 더 많은 나라들이 프랑스의 혁신적인 선례를 따르는 것을 보길 기대할== 수 있다.","m":"지수의 영향 = ==프랑스를 넘어 세계로==. 프랑스 시장에서 팔려면 모든 회사가 라벨을 붙여야 해요.","src":{"l":"4과 좌본문우해석 ❺ 문단 11번","h":"../L4/jwa.html"}},{"t":"g","w":"수업노트 11쪽 · 노트: such + a(n) + 명사 + (that) 완전한 절","s":"It was ___ a success that the idea soon spread to neighboring countries.","q":"빈칸에 알맞은 것은?","o":[{"t":"so","ko":"so(그렇게, 너무)","why":"so는 형용사나 부사 앞에 써요(so successful). 명사 a success 앞에서는 such a success가 돼요."},{"t":"very","ko":"very(매우)","why":"very는 that절과 짝이 되지 않아요. '너무 ~해서 …하다'라는 결과를 나타내려면 such ~ that이 필요해요."},{"t":"such","ko":"such(그런, 대단한)","why":""}],"a":2,"e":"==such + a(n) + 명사 + that + 완전한 절==은 '==너무 대단한 ~여서 …하다=='예요. 'such a success(그런 대성공) that the idea soon spread(그래서 그 아이디어가 곧 퍼졌다; 원형 spread: 퍼지다)'로 쓰고, 형용사·부사에는 'so ~ that'을 써요(so successful that ...). 노트의 '대단한 ~여서 -하다'가 이 뜻이에요.","k":"그것(첫 수리 카페)은 ==너무 성공적이어서== 그 아이디어가 곧 이웃 나라들로 확산되었다.","m":"첫 수리 카페(2009년, 암스테르담) 대성공 → ==이웃 나라로 확산 → 30개국 이상==.","src":{"l":"4과 좌본문우해석 ❻ 문단 6번","h":"../L4/jwa.html"}},{"t":"v","w":"수업노트 11쪽 · 노트: invaluable 매우 귀중한","s":"these cafés also encourage people to share their {invaluable} skills and knowledge about the repair and maintenance of electronics.","q":"밑줄 친 말과 뜻이 가장 가까운 것은?","o":[{"t":"worthless","ko":"가치 없는","why":"invaluable은 '가치가 없는'이 아니라 '값을 매길 수 없을 만큼 귀중한'이라는 뜻이에요. worthless(가치 없는)와 반대예요."},{"t":"ordinary","ko":"평범한","why":"평범하다는 뜻이 아니에요. 공유할 만큼 아주 귀중한 기술과 지식이에요."},{"t":"dangerous","ko":"위험한","why":"위험하다는 뜻이 아니에요. 기술과 지식을 나누는 긍정적인 내용이에요."},{"t":"priceless","ko":"매우 귀중한","why":""}],"a":3,"e":"invaluable은 'in(없는) + valuable(가치 있는)'처럼 보여서 '가치 없는'으로 착각하기 쉬운 ==함정 단어==예요. 실제로는 ==값을 매길 수 없을 만큼 매우 귀중한==이라는 뜻이고, 유의어는 ==priceless(매우 귀중한)==예요. 가치 없는 것은 worthless(가치 없는)예요.","k":"이 카페들은 또한 사람들이 ==매우 귀중한 기술과 지식==을 전자 제품의 수리와 보수 관리에 관해 공유하도록 장려한다.","m":"수리 카페 = 고치는 곳일 뿐 아니라 ==기술과 지식을 나누는 곳==. 그 기술이 invaluable(매우 귀중)해요.","src":{"l":"4과 좌본문우해석 ❻ 문단 8번","h":"../L4/jwa.html"}},{"t":"c","w":"수업노트 11쪽 · 노트: 핵심 요약 (수리 카페)","s":"Repair Café","q":"수리 카페에 대한 설명으로 알맞은 것은?","o":[{"t":"수리비를 받고 전문 기술자가 대신 고쳐 주는 공식 서비스 센터이다","ko":"","why":"수리 카페는 무료 모임 장소(free meeting places)이고, 사람들이 직접 고치는 곳이에요. 공식 서비스 센터는 앞에서 제조사가 '여기로만 가져오라'고 요구할 수 있다고 한 곳이에요."},{"t":"자원봉사 전문가가 돕는 무료 모임 장소로, 2009년 암스테르담에서 시작해 30개국 이상으로 퍼졌다","ko":"","why":""},{"t":"프랑스 정부가 수리 가능성 지수를 위해 만든 공공 기관이다","ko":"","why":"수리 카페는 2009년 네덜란드 암스테르담에서 시작된 모임이에요. 프랑스의 수리 가능성 지수와는 별개예요."}],"a":1,"e":"'소비자에게 알맞은 도구와 재료, 조언이 주어지면 스스로 고칠 수 있다'는 생각이 ==수리 카페가 시작된 이유==예요(That is why Repair Cafés were started). ==무료 모임 장소 + 자원봉사 전문가 + 2009년 암스테르담 + 30개국 이상==을 묶어서 기억하세요. 수리 카페는 물건이 전자 쓰레기가 되는 것을 막고, 수리 지식을 나누고, 기기의 수명(life span)을 늘려 줘요.","k":"그 카페들은 ==자원봉사자 전문가들을 직원으로 두고== 있는데, 그들은 기술적인 조언을 줄 수 있고 사람들에게 물건을 고치는 방법을 가르쳐 줄 수 있다.","m":"고장 난 기기 직접 수리 → ==무료 모임 공간 → 수리 카페 운영 → 전 세계 30개국 이상으로 확산==.","src":{"l":"4과 좌본문우해석 ❻ 문단 2~4번","h":"../L4/jwa.html"}},{"t":"g","w":"수업노트 12쪽 · 노트: make + O + O.C (~을 …으로 만들다)","s":"it is a future in which people will generate far less e-waste, ___ our planet a cleaner, healthier place for everyone.","q":"빈칸에 알맞은 것은?","o":[{"t":"made","ko":"과거분사 made(만들어진)","why":"people이 지구를 만드는 쪽이라 능동이에요. 과거분사는 수동이라 맞지 않아요."},{"t":"making","ko":"분사구문 making(만들면서; 원형 make: 만들다)","why":""},{"t":"make","ko":"동사원형 make(만들다)","why":"앞에 이미 will generate라는 동사가 있어요. 접속사 없이 동사를 하나 더 쓸 수 없어서 분사로 이어야 해요."}],"a":1,"e":"==make + 목적어 + 목적격 보어(~을 …로 만들다)==가 분사구문 ==making==으로 쓰였어요. ==our planet(목적어) + a cleaner, healthier place(목적격 보어)==로 읽어서 '우리의 지구를 더 깨끗하고 건강한 곳으로 만들면서'가 돼요. 앞 절(전자 쓰레기가 훨씬 적게 발생함)의 결과를 덧붙이는 말이에요.","k":"그것(이 세상)은 사람들이 훨씬 적은 전자 쓰레기를 발생시킬 미래이며, 이는 ==우리의 지구를 모두를 위한 더 깨끗하고 건강한 곳으로 만들== 것이다.","m":"수리가 일상인 미래 = ==전자 쓰레기가 훨씬 적음 → 지구가 더 깨끗하고 건강==.","src":{"l":"4과 좌본문우해석 ❼ 문단 10번","h":"../L4/jwa.html"}}]}]};
+var SK = 'gc2-ssam-note-v1';
+var store = {};
+try { store = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { store = {}; }
+function save() { try { localStorage.setItem(SK, JSON.stringify(store)); } catch (e) {} }
+function st(id) { if (!store[id]) store[id] = { pick: {}, pos: 0, filt: 'all', seed: 1, done: false }; return store[id]; }
+var TYPE = { g: '어법', v: '어휘', c: '내용' };
+var CIRC = ['①', '②', '③', '④', '⑤'];
+var app = document.getElementById('app');
+var view = { unit: null };
+var openSec = store.__open || null;
+
+function hl(s) { return esc(s).replace(/==([^=]+?)==/g, '<mark class="fx">$1</mark>'); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function unitById(id) { for (var i = 0; i < DATA.units.length; i++) if (DATA.units[i].id === id) return DATA.units[i]; return null; }
+function counts(u) { var c = { g: 0, v: 0, c: 0 }; u.items.forEach(function (it) { c[it.t]++; }); return c; }
+function solved(u) { var s = st(u.id), n = 0; for (var k in s.pick) n++; return n; }
+
+function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function order(u, idx) {
+  var it = u.items[idx], n = it.o.length, arr = [];
+  for (var i = 0; i < n; i++) arr.push(i);
+  var h = hash(u.id + ':' + idx + ':' + st(u.id).seed);
+  for (var j = n - 1; j > 0; j--) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; var r = h % (j + 1); var t = arr[j]; arr[j] = arr[r]; arr[r] = t; }
+  return arr;
+}
+function optText(o) { return typeof o === 'string' ? o : (o.t !== undefined ? o.t : o[0]); }
+function optKo(o) { return typeof o === 'string' ? '' : (o.t !== undefined ? o.ko : o[1]) || ''; }
+function optWhy(o) { return (o && o.why) || ''; }
+
+function stem(it, picked) {
+  var ans = optText(it.o[it.a]);
+  var fillable = picked && !it.nofill && ans.charAt(0) !== '(';
+  var out = esc(it.s).replace(/\{([^}]*)\}/g, function (m, x) { return '<span class="hl ' + it.t + '">' + x + '</span>'; });
+  out = out.replace(/___/g, function () {
+    return fillable ? '<span class="blank fill">' + esc(ans) + '</span>' : '<span class="blank">&nbsp;</span>';
+  });
+  return out;
+}
+
+function list(u, filt) {
+  var s = st(u.id), idx = [];
+  u.items.forEach(function (it, i) {
+    if (filt === 'all') idx.push(i);
+    else if (filt === 'wrong') { if (s.pick[i] !== undefined && s.pick[i] !== it.a) idx.push(i); }
+    else if (it.t === filt) idx.push(i);
+  });
+  return idx;
+}
+
+function renderHome() {
+  view.unit = null;
+  var h = (window.APP_HOME ? '<div class="top"><a class="back" id="apphome" href="' + window.APP_HOME + '">금천고 앱</a></div>' : '') + '<h1>' + esc(DATA.title) + '</h1><p class="lede">금천고 영어 선생님이 수업에서 짚어 준 곳만 모았어요.</p>';
+  DATA.sections.forEach(function (sec) {
+    var us = DATA.units.filter(function (u) { return u.sec === sec.id; });
+    var isOpen = openSec === sec.id;
+    h += '<div class="acc"><button data-sec="' + sec.id + '" aria-expanded="' + isOpen + '"><span><span class="al">' + esc(sec.label) + '</span><span class="am">' + esc(sec.meta) + '</span></span><span class="sign">' + (isOpen ? '−' : '+') + '</span></button>';
+    if (isOpen) {
+      h += '<div class="rows">';
+      var lastG = null;
+      us.forEach(function (u) {
+        if (u.group && u.group !== lastG) { h += '<div class="grp">' + esc(u.group) + '</div>'; lastG = u.group; }
+        var c = counts(u), n = solved(u), tot = u.items.length, fin = st(u.id).done;
+        h += '<button class="row' + (fin ? ' fin' : '') + '" data-unit="' + u.id + '"><span><span class="rn">' + esc(u.name) + '</span><span class="rs">' + esc(u.sub) + '</span>' +
+          '<span class="prog"><i style="width:' + Math.round(n / tot * 100) + '%"></i></span></span>' +
+          '<span class="chips"><span class="ch g">어법 ' + c.g + '</span><span class="ch v">어휘 ' + c.v + '</span><span class="ch c">내용 ' + c.c + '</span></span></button>';
+      });
+      h += '</div>';
+    }
+    h += '</div>';
+  });
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function renderUnit(id, force) {
+  var u = unitById(id); if (!u) return renderHome();
+  view.unit = id;
+  var s = st(id);
+  if (s.done && !force) return renderWrap(u);
+  var idx = list(u, s.filt);
+  var c = counts(u), wrongN = list(u, 'wrong').length;
+  var h = '<div class="top"><button class="back" data-home="1">목록</button><div><div class="ut">' + esc(u.name) + '</div><div class="us">' + esc(u.sub) + '</div></div></div>';
+  h += '<div class="filt">' + [['all', '전체 ' + u.items.length], ['g', '어법 ' + c.g], ['v', '어휘 ' + c.v], ['c', '내용 ' + c.c]].concat(wrongN ? [['wrong', '틀린 문제 ' + wrongN]] : []).map(function (f) {
+    return '<button class="fb' + (s.filt === f[0] ? ' on' : '') + '" data-filt="' + f[0] + '">' + f[1] + '</button>';
+  }).join('') + '</div>';
+  if (!idx.length) { app.innerHTML = h + '<div class="empty">이 묶음에는 문제가 없어요.</div>'; return; }
+  if (s.pos >= idx.length) s.pos = idx.length - 1;
+  var i = idx[s.pos], it = u.items[i], picked = s.pick[i];
+  var shown = s.filt === 'wrong' ? (s.retry || {})[i] : picked;
+  var isDone = shown !== undefined;
+  var ord = order(u, i);
+  h += '<div class="meta"><span class="tp ' + it.t + '">' + TYPE[it.t] + '</span><span class="pos">' + (s.pos + 1) + ' / ' + idx.length + '</span></div>';
+  var wp = it.w.split(' · '), loc = wp[0], clue = wp.slice(1).join(' · ').replace(/^노트:\s*/, '');
+  h += '<div class="card' + (isDone ? ' done' : '') + '"><div class="where">' + esc(loc) + '</div><div class="stem">' + stem(it, isDone) + '</div><div class="ask">' + esc(it.q) + '</div>';
+  if (isDone) h += '<div class="pf">보기 풀이</div>';
+  ord.forEach(function (oi, k) {
+    var o = it.o[oi], cls = '';
+    if (isDone) { if (oi === it.a) cls = ' ok'; else if (oi === shown) cls = ' ng'; }
+    h += '<button class="ob' + cls + '" data-opt="' + oi + '"><span class="ot"><span class="on">' + CIRC[k] + '</span><span class="ow">' + esc(optText(o)) + '</span></span><span class="bd b1">정답</span><span class="bd b2">내가 고름</span>' + (optKo(o) ? '<span class="k">' + esc(optKo(o)) + '</span>' : '') + (oi !== it.a && optWhy(o) ? '<span class="wy">' + esc(optWhy(o)) + '</span>' : '') + '</button>';
+  });
+  if (isDone) {
+    var right = shown === it.a;
+    h += '<div class="ex"><div class="res ' + (right ? 'o' : 'x') + '">' + (right ? '정답이에요.' : '정답은 ' + CIRC[ord.indexOf(it.a)] + '번이에요.') + '</div><div class="wl">우리쌤이 왜 짚으셨을까?</div><div class="why">' + hl(it.e) + '</div>' + (clue ? '<div class="clue"><b>수업 노트</b> · ' + esc(clue) + '</div>' : '') + (it.src ? '<div class="src"><span class="sl">우리 자료에서도 짚었어요</span><span class="st">' + esc(it.src.l) + '</span><a class="sg" href="' + it.src.h + '">좌본문우해석에서 다시 보기</a></div>' : '') + '<div class="kk"><span class="kl">본문 해석</span>' + hl(it.k) + '</div>' +
+      '<div class="pit"><span class="pt">본문 떠올리기</span><p>' + hl(it.m) + '</p></div></div>';
+  }
+  h += '</div>';
+  var last = s.pos >= idx.length - 1;
+  h += '<button class="next"' + (isDone ? '' : ' hidden') + ' data-next="1">' + (last ? (s.filt === 'wrong' || solved(u) === u.items.length ? '마무리 포스트잇 보기' : '남은 문제 이어서 풀기') : '다음') + '</button>';
+  h += '<button class="btn2" data-home="1">목록으로</button>';
+  app.innerHTML = h;
+}
+
+function renderWrap(u) {
+  var s = st(u.id), right = 0;
+  u.items.forEach(function (it, i) { if (s.pick[i] === it.a) right++; });
+  var wrongN = list(u, 'wrong').length;
+  var h = '<div class="top"><button class="back" data-home="1">목록</button><div><div class="ut">' + esc(u.name) + '</div><div class="us">' + esc(u.sub) + '</div></div></div>';
+  h += '<div class="wrapup"><div class="pit"><span class="pt">' + esc(u.name) + ' 마무리 포스트잇</span><ol>' + u.wrap.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol></div></div>';
+  h += '<p class="score">' + u.items.length + '문제 중 ' + right + '문제 맞혔어요.</p>';
+  if (wrongN) h += '<button class="btn2" data-wrong="1">틀린 문제만 다시 풀기 (' + wrongN + ')</button>';
+  h += '<button class="btn2" data-home="1">목록으로</button>';
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+app.addEventListener('click', function (e) {
+  var ah = e.target.closest('#apphome');
+  if (ah) { try { if (document.referrer && document.referrer.indexOf('geumcheon-go2') >= 0 && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} return; }
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.sec) { openSec = openSec === b.dataset.sec ? null : b.dataset.sec; store.__open = openSec; save(); renderHome(); return; }
+  if (b.dataset.unit) { var s0 = st(b.dataset.unit); if (s0.filt === 'wrong') { s0.filt = 'all'; s0.pos = 0; } save(); renderUnit(b.dataset.unit); window.scrollTo(0, 0); return; }
+  if (b.dataset.home) { renderHome(); return; }
+  var u = unitById(view.unit); if (!u) return;
+  var s = st(u.id);
+  if (b.dataset.filt) { s.filt = b.dataset.filt; s.pos = 0; s.retry = {}; save(); renderUnit(u.id, true); return; }
+  if (b.dataset.opt !== undefined) {
+    var idx = list(u, s.filt), i = idx[s.pos], oi = +b.dataset.opt;
+    if (s.filt === 'wrong') { s.retry = s.retry || {}; if (s.retry[i] === undefined) s.retry[i] = oi; }
+    else if (s.pick[i] === undefined) s.pick[i] = oi;
+    save(); renderUnit(u.id, true); return;
+  }
+  if (b.dataset.next) {
+    var idx2 = list(u, s.filt), last = s.pos >= idx2.length - 1;
+    if (!last) { s.pos++; save(); renderUnit(u.id, true); window.scrollTo(0, 0); return; }
+    if (s.filt === 'wrong') {
+      for (var k in s.retry) { if (s.retry[k] === u.items[k].a) s.pick[k] = s.retry[k]; }
+      s.retry = {};
+    }
+    var allDone = solved(u) === u.items.length;
+    s.filt = 'all'; s.pos = 0;
+    if (allDone) { s.done = true; save(); renderWrap(u); return; }
+    var first = 0; while (first < u.items.length && s.pick[first] !== undefined) first++;
+    s.pos = first < u.items.length ? first : 0; save(); renderUnit(u.id, true); window.scrollTo(0, 0); return;
+  }
+  if (b.dataset.wrong) { s.filt = 'wrong'; s.pos = 0; s.retry = {}; save(); renderUnit(u.id, true); window.scrollTo(0, 0); return; }
+  if (b.dataset.restart) { s.pick = {}; s.pos = 0; s.filt = 'all'; s.done = false; s.retry = {}; s.seed = (s.seed || 1) + 1; save(); renderUnit(u.id, true); window.scrollTo(0, 0); return; }
+});
+
+renderHome();
+</script>
+</body>
+</html>
