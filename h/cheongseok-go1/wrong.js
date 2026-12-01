@@ -55,7 +55,7 @@ var WN=(function(){
       var q=null;try{q=JSON.parse(sessionStorage.getItem('wq')||'null')}catch(e){}
       var a=document.createElement('a'),nx=q&&q.urls&&q.urls[q.i+1];
       a.style.cssText='display:inline-block;margin-left:6px;color:#0f766e;text-decoration:underline;font-weight:700';
-      if(nx){a.href=nx;a.textContent='다음 묶음 풀기 ›';a.onclick=function(){q.i++;try{sessionStorage.setItem('wq',JSON.stringify(q))}catch(e){}}}
+      if(nx){a.href=base()+nx;a.textContent='다음 묶음 풀기 ›';a.onclick=function(){q.i++;try{sessionStorage.setItem('wq',JSON.stringify(q))}catch(e){}}}
       else{a.href=base()+'wrong.html';a.textContent='오답 노트로 돌아가기 ›';a.onclick=function(){try{sessionStorage.removeItem('wq')}catch(e){}}}
       hit.parentNode.insertBefore(a,hit.nextSibling)}
     var _ft=0;function go2(){if(_ft)return;_ft=setTimeout(function(){_ft=0;fixNote()},60)}
