@@ -5015,7 +5015,7 @@ function list(u, filt) {
 
 function renderHome() {
   view.unit = null;
-  var h = (window.APP_HOME ? '<div class="top"><a class="back" id="apphome" href="' + window.APP_HOME + '">금천고 앱</a></div>' : '') + '<h1>' + esc(DATA.title) + '</h1><p class="lede">금천고 영어 선생님이 수업에서 짚어 준 곳만 모았어요.</p>';
+  var h = (window.APP_HOME ? '<div class="top"><a class="back" id="apphome" href="' + window.APP_HOME + '">금천고 앱</a></div>' : '') + '<h1>' + esc(DATA.title) + '</h1><p class="lede">금천고 영어 선생님이 수업에서 짚어 준 곳만 모았어요.</p>' + '<a href="notuntil/index.html" style="display:block;margin:0 0 16px;padding:13px 16px;border-radius:14px;background:#fff3a6;color:#2b2540;text-decoration:none;font-weight:800;font-size:15.5px;box-shadow:0 3px 8px rgba(80,60,0,.16)">not until 한 장 정리<span style="display:block;font-weight:600;font-size:13px;margin-top:2px;color:#5a4b00">3과 10번째 문장 · 어법·내용일치 함정</span></a>';
   DATA.sections.forEach(function (sec) {
     var us = DATA.units.filter(function (u) { return u.sec === sec.id; });
     var isOpen = openSec === sec.id;
