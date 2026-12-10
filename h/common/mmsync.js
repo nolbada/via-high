@@ -9,7 +9,7 @@
   function eq(a,b){return String(a).toLowerCase()===String(b).toLowerCase()}
   function score(s){try{var o=JSON.parse(s),n=0,k;if(o.sub&&typeof o.sub.s==='number')n+=1000;if(o.locked)n+=Object.keys(o.locked).length*10;
     if(o.res)for(k in o.res)n+=Object.keys(o.res[k]||{}).length;if(o.checks)for(k in o.checks)n+=Object.keys(o.checks[k]||{}).length;
-    if(o.q&&o.q.length)for(k=0;k<o.q.length;k++)if(o.q[k]>0)n++;return n}catch(e){return -1}}
+    if(o.q&&o.q.length)for(k=0;k<o.q.length;k++)if(o.q[k]>0)n++;if(o.wt)n+=0.5+Math.min(+o.wt.tries||0,40)*0.01;return n}catch(e){return -1}}
   /* a=이 기기 기록, b=서버 기록. 더 진행된 쪽, 같으면 이 기기 것 */
   function pick(a,b){if(a==null)return b;if(b==null)return a;if(a===b)return a;return score(b)>score(a)?b:a}
   function mine(L,name){var a=[],i,k,f;for(i=0;i<L.length;i++){k=L.key(i);f=k&&famOf(k);if(f&&eq(f.n,name))a.push(k)}return a}
