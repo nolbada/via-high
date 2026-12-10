@@ -67,19 +67,21 @@
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){clearTimeout(timer);push()}});
 }catch(e){}})();
 
-/* 별표 단어 저장·별표만 보기(2026-12-10): 단어 칸의 별표를 다시 누르면 빠지고, 별표 상태는 학생 계정(mst)에 저장된다. 나만의 단어장 기록은 건드리지 않는다. */
+/* 별표 단어 저장·별표만 보기(2026-12-10): 단어 칸의 별표를 다시 누르면 빠지고, 별표 상태는 학생 계정(mst)에 저장된다. 나만의 단어장 기록은 건드리지 않는다. 단어 칸은 지문을 열 때 만들어지므로 화면 변화를 지켜보며 적용한다. */
 (function(){try{
   var W=window;if(W.__mst)return;W.__mst=1;
   var G='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyC88G-OjMJOqVqnIVqunzh7fvk91wtKKnA",authDomain:"h-roadmap.firebaseapp.com",projectId:"h-roadmap",appId:"1:575520405083:web:b9f40b64cb0ae3d1a9317e"};
-  var FF=null,REF=null,only=false,btn=null;
+  var FF=null,REF=null,MST=null,only=false,btn=null,started=false,tm=null;
   function kk(b){return String(b.dataset.w||'')+'||'+String(b.dataset.m||'')}
   function cnt(){return document.querySelectorAll('.wdb.on').length}
-  function paint(){var L=document.querySelectorAll('.wdb');for(var i=0;i<L.length;i++){L[i].style.display=(only&&!L[i].classList.contains('on'))?'none':''}if(btn)btn.textContent=only?'전체 보기':'별표만 보기 '+cnt()}
-  function mk(){if(btn||!document.querySelector('.wdb')||!document.body)return;btn=document.createElement('button');btn.type='button';btn.style.cssText='position:fixed;right:10px;top:10px;z-index:9998;border:1px solid #c2392b;background:#fff;color:#c2392b;font-weight:700;font-size:13px;padding:7px 12px;border-radius:18px';btn.onclick=function(){only=!only;paint()};document.body.appendChild(btn);paint()}
-  function save(b){if(!REF||!FF)return;var on=b.classList.contains('on');try{FF.updateDoc(REF,new FF.FieldPath('mst',kk(b)),on?1:0).catch(function(){})}catch(e){}}
-  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.wdb');if(!b)return;setTimeout(function(){save(b);paint()},0)});
-  function go(){if(!document.querySelector('.wdb'))return;mk();
+  function paint(){var L=document.querySelectorAll('.wdb');for(var i=0;i<L.length;i++){if(MST&&MST[kk(L[i])]===1&&!L[i].__sd){L[i].__sd=1;L[i].classList.add('on')}L[i].style.display=(only&&!L[i].classList.contains('on'))?'none':''}if(btn)btn.textContent=only?'전체 보기':'별표만 보기 '+cnt()}
+  function mk(){if(btn||!document.body)return;btn=document.createElement('button');btn.type='button';btn.style.cssText='position:fixed;right:10px;top:10px;z-index:9998;border:1px solid #c2392b;background:#fff;color:#c2392b;font-weight:700;font-size:13px;padding:7px 12px;border-radius:18px';btn.onclick=function(){only=!only;paint()};document.body.appendChild(btn)}
+  function save(b){if(!REF||!FF)return;var on=b.classList.contains('on');if(MST)MST[kk(b)]=on?1:0;try{FF.updateDoc(REF,new FF.FieldPath('mst',kk(b)),on?1:0).catch(function(){})}catch(e){}}
+  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.wdb');if(!b)return;b.__sd=1;setTimeout(function(){save(b);paint()},0)});
+  function start(){if(started)return;started=true;
     Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]).then(function(M){var A=M[0],U=M[1],F=M[2],app;try{app=A.getApp('vita')}catch(e){app=A.initializeApp(CFG,'vita')}
-      var au=U.getAuth(app);return au.authStateReady().then(function(){var u=au.currentUser;if(!u)return;FF=F;REF=F.doc(F.getFirestore(app),'vday',u.uid,'days','reg');return F.getDoc(REF).then(function(s){var m=(s.exists()&&s.data().mst)||{};var L=document.querySelectorAll('.wdb');for(var i=0;i<L.length;i++){if(m[kk(L[i])]===1)L[i].classList.add('on')}paint()})})}).catch(function(){})}
-  if(document.readyState==='complete')setTimeout(go,300);else W.addEventListener('load',function(){setTimeout(go,300)});
+      var au=U.getAuth(app);return au.authStateReady().then(function(){var u=au.currentUser;if(!u)return;FF=F;REF=F.doc(F.getFirestore(app),'vday',u.uid,'days','reg');return F.getDoc(REF).then(function(s){MST=(s.exists()&&s.data().mst)||{};paint()})})}).catch(function(){})}
+  function tick(){tm=null;if(!document.querySelector('.wdb'))return;mk();start();paint()}
+  function watch(){try{new MutationObserver(function(){if(tm)return;tm=setTimeout(tick,200)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}tick()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 }catch(e){}})();
