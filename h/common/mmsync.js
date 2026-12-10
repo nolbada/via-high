@@ -1,10 +1,10 @@
 /* 학생 기록 보관(v2): 학생 로그인 계정(vmm/<학생ID>)에 앱 기록을 함께 보관한다.
    - 이어가기(two): 미니모고(via_mm_h?_NNx_이름). 열릴 때 서버 기록과 합치고, 저장될 때 서버에 올린다. 더 진행된 쪽을 남기고 지우지 않는다.
-   - 거울(mirror): 더블보카 Core(dvc_done/rv/exam/star/wl_..._이름). 올리기만 한다. 서버 기록을 이 기기로 되돌리지 않는다(선생님 초기화와 충돌 방지).
+   - 거울(mirror): 더블보카 Core(dvc_done/rv/exam/star/wl_..._이름), 천일문S(sj_looked2_이름, sj_missed_이름). 올리기만 한다. 서버 기록을 이 기기로 되돌리지 않는다(선생님 초기화와 충돌 방지).
    선생님 미리보기(?t=1)와 학생이 아닌 로그인에서는 아무것도 하지 않는다. */
 (function(){try{
   var W=window;if(W.__mms)return;W.__mms=1;
-  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dvc_done_(.+)$/},{re:/^dvc_rv_(.+)$/},{re:/^dvc_exam_\d+_(.+)$/},{re:/^dvc_star_(.+)_\d+$/},{re:/^dvc_wl_[^_]+_(.+)$/}];
+  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dvc_done_(.+)$/},{re:/^dvc_rv_(.+)$/},{re:/^dvc_exam_\d+_(.+)$/},{re:/^dvc_star_(.+)_\d+$/},{re:/^dvc_wl_[^_]+_(.+)$/},{re:/^sj_looked2_(.+)$/},{re:/^sj_missed_(.+)$/}];
   function famOf(k){var i,m;for(i=0;i<FAM.length;i++){m=FAM[i].re.exec(k);if(m)return {n:m[1],two:!!FAM[i].two}}return null}
   function eq(a,b){return String(a).toLowerCase()===String(b).toLowerCase()}
   function score(s){try{var o=JSON.parse(s),n=0,k;if(o.sub&&typeof o.sub.s==='number')n+=1000;if(o.locked)n+=Object.keys(o.locked).length*10;
