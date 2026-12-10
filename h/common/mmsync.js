@@ -95,7 +95,7 @@
   function load(){if(loaded)return;loaded=true;
     Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]).then(function(M){var A=M[0],U=M[1],F=M[2],app;try{app=A.getApp('vita')}catch(e){app=A.initializeApp(CFG,'vita')}
       var au=U.getAuth(app);return au.authStateReady().then(function(){var u=au.currentUser;if(!u)return;FF=F;REF=F.doc(F.getFirestore(app),'vday',u.uid,'days','reg');return F.getDoc(REF).then(function(s){var m=(s.exists()&&s.data().mst)||{};for(var k in m)if(!(k in MS))MS[k]=m[k];paint()})})}).catch(function(){})}
-  function words(){var o=[];try{WORDS.sets.forEach(function(S){S.words.forEach(function(x){o.push(x)})})}catch(e){}return o}
+  function words(){var o=[],seen={},idx={};try{WORDS.sets.forEach(function(S){S.words.forEach(function(x){idx[x.w]=x})})}catch(e){}try{wtBuild().forEach(function(q){var h=String(q.h||q.q||'');if(!h||seen[h])return;seen[h]=1;var x=idx[h]||{};o.push({w:h,m:x.m||q.m||'',s:x.s||null,a:x.a||null})})}catch(e){}try{WORDS.sets.forEach(function(S){S.words.forEach(function(x){if(!seen[x.w]){seen[x.w]=1;o.push(x)}})})}catch(e){}o.sort(function(a,b){return String(a.w).toLowerCase()<String(b.w).toLowerCase()?-1:1});return o}
   function K(x){return String(x.w||'')+'||'+String(x.m||'')}
   function box(){return document.querySelector('#app > .wrap')}
   function cnt(){var n=0;words().forEach(function(x){if(MS[K(x)]===1)n++});return n}
