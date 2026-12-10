@@ -1,30 +1,33 @@
-/* 미니모고 기록 이어가기: 학생 로그인 계정(vmm/<학생ID>)에 미니모고 기록을 함께 보관한다.
-   기기 안 기록(localStorage via_mm_h?_NNx_이름)은 그대로 쓰고, 열릴 때 서버 기록과 합치고, 저장될 때 서버에 올린다.
-   선생님 미리보기(?t=1)와 학생이 아닌 로그인에서는 아무것도 하지 않는다. 기록은 어느 쪽도 지우지 않고 더 진행된 쪽을 남긴다. */
+/* 학생 기록 보관(v2): 학생 로그인 계정(vmm/<학생ID>)에 앱 기록을 함께 보관한다.
+   - 이어가기(two): 미니모고(via_mm_h?_NNx_이름). 열릴 때 서버 기록과 합치고, 저장될 때 서버에 올린다. 더 진행된 쪽을 남기고 지우지 않는다.
+   - 거울(mirror): 더블보카 Core(dvc_done/rv/exam/star/wl_..._이름). 올리기만 한다. 서버 기록을 이 기기로 되돌리지 않는다(선생님 초기화와 충돌 방지).
+   선생님 미리보기(?t=1)와 학생이 아닌 로그인에서는 아무것도 하지 않는다. */
 (function(){try{
   var W=window;if(W.__mms)return;W.__mms=1;
-  var RE=/^via_mm_h[123]_\d\d[ab]_(.+)$/;
+  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dvc_done_(.+)$/},{re:/^dvc_rv_(.+)$/},{re:/^dvc_exam_\d+_(.+)$/},{re:/^dvc_star_(.+)_\d+$/},{re:/^dvc_wl_[^_]+_(.+)$/}];
+  function famOf(k){var i,m;for(i=0;i<FAM.length;i++){m=FAM[i].re.exec(k);if(m)return {n:m[1],two:!!FAM[i].two}}return null}
+  function eq(a,b){return String(a).toLowerCase()===String(b).toLowerCase()}
   function score(s){try{var o=JSON.parse(s),n=0,k;if(o.sub&&typeof o.sub.s==='number')n+=1000;if(o.locked)n+=Object.keys(o.locked).length*10;
     if(o.res)for(k in o.res)n+=Object.keys(o.res[k]||{}).length;if(o.checks)for(k in o.checks)n+=Object.keys(o.checks[k]||{}).length;
     if(o.q&&o.q.length)for(k=0;k<o.q.length;k++)if(o.q[k]>0)n++;return n}catch(e){return -1}}
   /* a=이 기기 기록, b=서버 기록. 더 진행된 쪽, 같으면 이 기기 것 */
   function pick(a,b){if(a==null)return b;if(b==null)return a;if(a===b)return a;return score(b)>score(a)?b:a}
-  function mine(L,name){var a=[],i,k,m;for(i=0;i<L.length;i++){k=L.key(i);m=k&&RE.exec(k);if(m&&m[1]===name)a.push(k)}return a}
-  /* 서버 m(문자열)을 이 기기와 합친다. {local:바뀐 키 목록, merged:서버에 올릴 객체} */
+  function mine(L,name){var a=[],i,k,f;for(i=0;i<L.length;i++){k=L.key(i);f=k&&famOf(k);if(f&&eq(f.n,name))a.push(k)}return a}
+  /* 서버 m(문자열)을 이 기기와 합친다. local: 이 기기에서 바뀐 키(이어가기만), merged: 서버에 올릴 객체, same: 서버와 같음 */
   function merge(L,name,sm,setL){
-    var srv={},ch=[],mg={},k;try{srv=sm?JSON.parse(sm):{}}catch(e){srv={}}
-    Object.keys(srv).forEach(function(k){var m=RE.exec(k);if(m&&m[1]===name&&typeof srv[k]==='string')mg[k]=srv[k]});
-    mine(L,name).forEach(function(k){var v=L.getItem(k);if(v!=null)mg[k]=pick(v,mg[k]==null?null:mg[k])});
-    Object.keys(mg).forEach(function(k){if(L.getItem(k)!==mg[k]){ch.push(k);setL(k,mg[k])}});
+    var srv={},ch=[],mg={};try{srv=sm?JSON.parse(sm):{}}catch(e){srv={}}
+    Object.keys(srv).forEach(function(k){var f=famOf(k);if(f&&eq(f.n,name)&&typeof srv[k]==='string')mg[k]=srv[k]});
+    mine(L,name).forEach(function(k){var v=L.getItem(k),f=famOf(k);if(v==null)return;mg[k]=f.two?pick(v,mg[k]==null?null:mg[k]):v});
+    Object.keys(mg).forEach(function(k){var f=famOf(k);if(f.two&&L.getItem(k)!==mg[k]){ch.push(k);setL(k,mg[k])}});
     return {local:ch,merged:mg,same:JSON.stringify(mg)===JSON.stringify(srv)};
   }
-  W.__mmsCore={score:score,pick:pick,merge:merge,mine:mine,RE:RE};
+  W.__mmsCore={score:score,pick:pick,merge:merge,mine:mine,famOf:famOf};
   if(W.__mmsTest)return;
   if(/[?&]t=1(&|$)/.test(location.search))return;
   var L;try{L=W.localStorage;L.length}catch(e){return}
   var SP=Storage.prototype,osi=SP.setItem,name='',ready=false,timer=0,busy=false,last='',io=null;
   function rawSet(k,v){osi.call(L,k,v)}
-  SP.setItem=function(k,v){osi.apply(this,arguments);try{if(this===L&&ready&&name&&RE.test(k)&&RE.exec(k)[1]===name)sched(1500)}catch(e){}};
+  SP.setItem=function(k,v){osi.apply(this,arguments);try{if(this===L&&ready&&name){var f=famOf(k);if(f&&eq(f.n,name))sched(1500)}}catch(e){}};
   function sched(ms){clearTimeout(timer);timer=setTimeout(push,ms)}
   function who(email){var m=/^n([0-9a-f]+)@vita\.local$/.exec(String(email||''));if(!m||m[1].length%2)return '';
     try{var h=m[1],b=new Uint8Array(h.length/2),i;for(i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return new TextDecoder().decode(b).replace(/\s+/g,'')}catch(e){return ''}}
