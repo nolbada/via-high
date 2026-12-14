@@ -4,24 +4,25 @@
    선생님 미리보기(?t=1)와 학생이 아닌 로그인에서는 아무것도 하지 않는다. */
 (function(){try{
   var W=window;if(W.__mms)return;W.__mms=1;
-  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dvc_done_(.+)$/},{re:/^dvc_rv_(.+)$/},{re:/^dvc_exam_\d+_(.+)$/},{re:/^dvc_star_(.+)_\d+$/},{re:/^dvc_wl_[^_]+_(.+)$/},{re:/^sj_looked2_(.+)$/},{re:/^sj_missed_(.+)$/}];
-  function famOf(k){var i,m;for(i=0;i<FAM.length;i++){m=FAM[i].re.exec(k);if(m)return {n:m[1],two:!!FAM[i].two}}return null}
+  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dvc_done_(.+)$/},{re:/^dvc_rv_(.+)$/},{re:/^dvc_exam_\d+_(.+)$/},{re:/^dvc_star_(.+)_\d+$/},{re:/^dvc_wl_[^_]+_(.+)$/},{re:/^sj_looked2_(.+)$/},{re:/^sj_missed_(.+)$/},{re:/^mg2v:([^:]+):[^:]+$/,two:1,u:1}];
+  function famOf(k){var i,m;for(i=0;i<FAM.length;i++){m=FAM[i].re.exec(k);if(m)return {n:m[1],two:!!FAM[i].two,u:!!FAM[i].u}}return null}
   function eq(a,b){return String(a).toLowerCase()===String(b).toLowerCase()}
   function score(s){try{var o=JSON.parse(s),n=0,k;if(o.sub&&typeof o.sub.s==='number')n+=1000;if(o.locked)n+=Object.keys(o.locked).length*10;
     if(o.res)for(k in o.res)n+=Object.keys(o.res[k]||{}).length;if(o.checks)for(k in o.checks)n+=Object.keys(o.checks[k]||{}).length;
     if(o.q&&o.q.length)for(k=0;k<o.q.length;k++)if(o.q[k]>0)n++;if(o.wt)n+=0.5+Math.min(+o.wt.tries||0,40)*0.01;return n}catch(e){return -1}}
   /* a=이 기기 기록, b=서버 기록. 더 진행된 쪽, 같으면 이 기기 것 */
   function pick(a,b){if(a==null)return b;if(b==null)return a;if(a===b)return a;return score(b)>score(a)?b:a}
+  function union(a,b){if(a==null)return b;if(b==null)return a;try{var x=JSON.parse(a),y=JSON.parse(b);if(!Array.isArray(x)||!Array.isArray(y))return a;var o=x.slice(),i;for(i=0;i<y.length;i++)if(o.indexOf(y[i])<0)o.push(y[i]);return JSON.stringify(o)}catch(e){return a}}
   function mine(L,name){var a=[],i,k,f;for(i=0;i<L.length;i++){k=L.key(i);f=k&&famOf(k);if(f&&eq(f.n,name))a.push(k)}return a}
   /* 서버 m(문자열)을 이 기기와 합친다. local: 이 기기에서 바뀐 키(이어가기만), merged: 서버에 올릴 객체, same: 서버와 같음 */
   function merge(L,name,sm,setL){
     var srv={},ch=[],mg={};try{srv=sm?JSON.parse(sm):{}}catch(e){srv={}}
     Object.keys(srv).forEach(function(k){var f=famOf(k);if(f&&eq(f.n,name)&&typeof srv[k]==='string')mg[k]=srv[k]});
-    mine(L,name).forEach(function(k){var v=L.getItem(k),f=famOf(k);if(v==null)return;mg[k]=f.two?pick(v,mg[k]==null?null:mg[k]):v});
+    mine(L,name).forEach(function(k){var v=L.getItem(k),f=famOf(k);if(v==null)return;mg[k]=f.two?(f.u?union(v,mg[k]==null?null:mg[k]):pick(v,mg[k]==null?null:mg[k])):v});
     Object.keys(mg).forEach(function(k){var f=famOf(k);if(f.two&&L.getItem(k)!==mg[k]){ch.push(k);setL(k,mg[k])}});
     return {local:ch,merged:mg,same:JSON.stringify(mg)===JSON.stringify(srv)};
   }
-  W.__mmsCore={score:score,pick:pick,merge:merge,mine:mine,famOf:famOf};
+  W.__mmsCore={score:score,pick:pick,union:union,merge:merge,mine:mine,famOf:famOf};
   if(W.__mmsTest)return;
   if(/[?&]t=1(&|$)/.test(location.search))return;
   var L;try{L=W.localStorage;L.length}catch(e){return}
