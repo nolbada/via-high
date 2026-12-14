@@ -123,3 +123,12 @@
   function watch(){try{new MutationObserver(function(){if(tm)return;tm=setTimeout(tick,150)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}tick()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 }catch(e){}})();
+
+/* 단어 출처 번호(흐린 회색) */
+;(function(){try{var SRC=null,busy=false;
+function map(){if(SRC)return SRC;SRC={};try{Object.keys(DW).sort().forEach(function(k){DW[k].forEach(function(e){[e[0],e[2]].forEach(function(t){if(t&&!(t in SRC))SRC[t]=k})})})}catch(x){}return SRC}
+function lab(t){var k=map()[String(t).trim()];return k?(parseInt(k,10)+'번'):''}
+function deco(){if(busy)return;busy=true;try{var a=document.getElementById('app');if(a){var L=a.querySelectorAll('.wt-q:not([data-sl]),.wt-r > b:not([data-sl]),.mss-r > div > div:first-child:not([data-sl])');for(var i=0;i<L.length;i++){var e=L[i];e.setAttribute('data-sl','1');var l=lab(e.textContent);if(l){var s=document.createElement('span');s.className='mss-sl';s.textContent=l;s.style.cssText='font-size:11px;font-weight:400;color:#b3bbc8;margin-left:6px;white-space:nowrap';e.appendChild(s)}}}}finally{busy=false}}
+function go(){try{new MutationObserver(deco).observe(document.body,{childList:true,subtree:true})}catch(e){}deco()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+}catch(e){}})();
