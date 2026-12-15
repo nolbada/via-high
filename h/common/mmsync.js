@@ -91,7 +91,7 @@
 (function(){try{
   var W=window;if(W.__mss)return;W.__mss=1;
   var G='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyC88G-OjMJOqVqnIVqunzh7fvk91wtKKnA",authDomain:"h-roadmap.firebaseapp.com",projectId:"h-roadmap",appId:"1:575520405083:web:b9f40b64cb0ae3d1a9317e"};
-  var FF=null,REF=null,MS={},only=false,loaded=false,tm=null,HIDE=/\/minimock\/h2\//.test(location.pathname);
+  var FF=null,REF=null,MS={},only=false,loaded=false,tm=null,HIDE=/\/minimock\/h[123]\//.test(location.pathname);
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function load(){if(loaded)return;loaded=true;
     Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]).then(function(M){var A=M[0],U=M[1],F=M[2],app;try{app=A.getApp('vita')}catch(e){app=A.initializeApp(CFG,'vita')}
