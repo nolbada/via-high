@@ -91,7 +91,7 @@
 (function(){try{
   var W=window;if(W.__mss)return;W.__mss=1;
   var G='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyC88G-OjMJOqVqnIVqunzh7fvk91wtKKnA",authDomain:"h-roadmap.firebaseapp.com",projectId:"h-roadmap",appId:"1:575520405083:web:b9f40b64cb0ae3d1a9317e"};
-  var FF=null,REF=null,MS={},only=false,loaded=false,tm=null;
+  var FF=null,REF=null,MS={},only=false,loaded=false,tm=null,HIDE=/\/minimock\/h2\//.test(location.pathname);
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function load(){if(loaded)return;loaded=true;
     Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]).then(function(M){var A=M[0],U=M[1],F=M[2],app;try{app=A.getApp('vita')}catch(e){app=A.initializeApp(CFG,'vita')}
@@ -105,11 +105,11 @@
     var t=b.querySelector('.mss-f');if(t)t.textContent=only?'전체 보기':'별표만 보기 '+cnt()}
   function show(){load();var b=box();if(!b)return;var ws=words();
     var h='<div class="band"><span class="bn">0</span><div><b>단어 공부</b><small>'+ws.length+'개</small></div></div>';
-    h+='<div class="mss" translate="no" lang="en" style="padding-bottom:30px"><div style="display:flex;gap:8px;margin:10px 0;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5"><button type="button" class="mss-f" style="flex:1;border:1px solid #c2392b;background:#fff;color:#c2392b;font-weight:700;font-size:14px;padding:10px 0;border-radius:12px"></button><button type="button" class="mss-g" style="flex:1;border:0;background:#2F5BD3;color:#fff;font-weight:700;font-size:14px;padding:10px 0;border-radius:12px">시험 보러 가기</button></div>';
+    h+='<div class="mss" translate="no" lang="en" style="padding-bottom:30px"><div style="display:flex;gap:8px;margin:10px 0;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5"><button type="button" class="mss-f" style="flex:1;border:1px solid #c2392b;background:#fff;color:#c2392b;font-weight:700;font-size:14px;padding:10px 0;border-radius:12px"></button><button type="button" class="mss-g" style="flex:1;border:0;background:#2F5BD3;color:#fff;font-weight:700;font-size:14px;padding:10px 0;border-radius:12px">시험 보러 가기</button></div>'+(HIDE?'<style>.mss .mss-m{display:none}.mss .mss-r.op .mss-m,.mss.all .mss-m{display:block}.mss .mss-r{cursor:pointer}</style><button type="button" class="mss-v" style="display:block;width:100%;border:1px solid #c5ccdb;background:#fff;color:#3a4558;font-weight:700;font-size:14px;padding:10px 0;border-radius:12px;margin:0 0 10px">뜻 모두 보기</button>':'');
     ws.forEach(function(x){
-      h+='<div class="mss-r" data-k="'+esc(K(x))+'" style="display:flex;align-items:flex-start;gap:10px;border:1px solid #dde3ee;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff"><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">'+esc(x.w)+'</div><div lang="ko" style="font-size:14px;color:#1b2433;margin-top:2px">'+esc(x.m)+'</div>';
-      if(x.s)h+='<div style="font-size:13px;color:#5a6b7a;margin-top:4px">= '+esc(x.s[0])+' <span lang="ko">'+esc(x.s[1])+'</span></div>';
-      if(x.a)h+='<div style="font-size:13px;color:#5a6b7a;margin-top:2px">↔ '+esc(x.a[0])+' <span lang="ko">'+esc(x.a[1])+'</span></div>';
+      h+='<div class="mss-r" data-k="'+esc(K(x))+'" style="display:flex;align-items:flex-start;gap:10px;border:1px solid #dde3ee;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff"><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">'+esc(x.w)+'</div><div lang="ko" class="mss-m" style="font-size:14px;color:#1b2433;margin-top:2px">'+esc(x.m)+'</div>';
+      if(x.s)h+='<div class="mss-m" style="font-size:13px;color:#5a6b7a;margin-top:4px">= '+esc(x.s[0])+' <span lang="ko">'+esc(x.s[1])+'</span></div>';
+      if(x.a)h+='<div class="mss-m" style="font-size:13px;color:#5a6b7a;margin-top:2px">↔ '+esc(x.a[0])+' <span lang="ko">'+esc(x.a[1])+'</span></div>';
       h+='</div><button type="button" class="mss-s" style="flex:none;border:0;background:none;font-size:26px;line-height:1;padding:2px 4px">☆</button></div>'});
     h+='</div>';b.innerHTML=h;paint();window.scrollTo(0,0)}
   document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
@@ -117,7 +117,9 @@
     var b=box();if(!b||!b.querySelector('.mss'))return;
     if(t.closest('.mss-g')){try{renderWt()}catch(x){location.reload()}return}
     if(t.closest('.mss-f')){only=!only;paint();return}
-    var s=t.closest('.mss-s');if(s){var r=s.closest('.mss-r'),k=r.dataset.k,on=MS[k]===1?0:1;MS[k]=on;paint();if(REF&&FF){try{FF.updateDoc(REF,new FF.FieldPath('mst',k),on).catch(function(){})}catch(x){}}}
+    var v=t.closest('.mss-v');if(v){var m0=b.querySelector('.mss');m0.classList.toggle('all');v.textContent=m0.classList.contains('all')?'뜻 가리기':'뜻 모두 보기';return}
+    var s=t.closest('.mss-s');if(!s&&HIDE){var r2=t.closest('.mss-r');if(r2){r2.classList.toggle('op');return}}
+    if(s){var r=s.closest('.mss-r'),k=r.dataset.k,on=MS[k]===1?0:1;MS[k]=on;paint();if(REF&&FF){try{FF.updateDoc(REF,new FF.FieldPath('mst',k),on).catch(function(){})}catch(x){}}}
   },true);
   function tick(){tm=null;var bt=document.querySelector('#app .wt-bt');if(!bt||bt.querySelector('.mss-open'))return;var bn=document.querySelector('#app .band .bn');if(!bn||bn.textContent.trim()!=='0')return;
     var x=document.createElement('button');x.type='button';x.className='wt-b mss-open';x.textContent='단어 공부';bt.insertBefore(x,bt.firstChild)}
