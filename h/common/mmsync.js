@@ -19,10 +19,19 @@
     var srv={},ch=[],mg={};try{srv=sm?JSON.parse(sm):{}}catch(e){srv={}}
     Object.keys(srv).forEach(function(k){var f=famOf(k);if(f&&eq(f.n,name)&&typeof srv[k]==='string')mg[k]=srv[k]});
     mine(L,name).forEach(function(k){var v=L.getItem(k),f=famOf(k);if(v==null)return;mg[k]=f.two?(f.u?union(v,mg[k]==null?null:mg[k]):pick(v,mg[k]==null?null:mg[k])):v});
-    Object.keys(mg).forEach(function(k){var f=famOf(k);if(f.two&&L.getItem(k)!==mg[k]){ch.push(k);setL(k,mg[k])}});
+    if(typeof srv.__rs==='string')mg.__rs=srv.__rs;
+    Object.keys(mg).forEach(function(k){var f=famOf(k);if(f&&f.two&&L.getItem(k)!==mg[k]){ch.push(k);setL(k,mg[k])}});
     return {local:ch,merged:mg,same:JSON.stringify(mg)===JSON.stringify(srv)};
   }
-  W.__mmsCore={score:score,pick:pick,union:union,merge:merge,mine:mine,famOf:famOf};
+  /* 선생님 기록 버리기(2026-12-17): 서버 기록(m)의 __rs 에 [{k:'기록 키',id:'표시'}]를 두면, 그 학생 기기에서 처음 열릴 때 해당 키를 이 기기와 서버에서 지운다. 표시별로 한 번만 적용. */
+  function applyRs(L,name,sm,setL,rmL){var o={},list=[],done=[],n=0;try{o=sm?JSON.parse(sm):{}}catch(e){o={}}
+    try{list=JSON.parse(typeof o.__rs==='string'?o.__rs:'[]')}catch(e){list=[]}if(!Array.isArray(list))list=[];
+    try{done=JSON.parse(L.getItem('mms_rs')||'[]')}catch(e){done=[]}if(!Array.isArray(done))done=[];
+    list.forEach(function(x){if(!x||typeof x.k!=='string')return;var id=x.k+'|'+x.id,f=famOf(x.k);if(done.indexOf(id)>=0||!f||!eq(f.n,name))return;
+      rmL(x.k);delete o[x.k];done.push(id);n++});
+    if(n)setL('mms_rs',JSON.stringify(done));
+    return {sm:n?JSON.stringify(o):sm,n:n}}
+  W.__mmsCore={score:score,pick:pick,union:union,merge:merge,mine:mine,famOf:famOf,applyRs:applyRs};
   if(W.__mmsTest)return;
   if(/[?&]t=1(&|$)/.test(location.search))return;
   var L;try{L=W.localStorage;L.length}catch(e){return}
@@ -56,7 +65,10 @@
           set:function(s){return F.setDoc(ref,{m:s,t:Date.now()})}};
       name=n;
       return io.get().then(function(sm){
+        var ra=applyRs(L,name,sm,rawSet,function(k){L.removeItem(k)});sm=ra.sm;
         var r=merge(L,name,sm,rawSet);ready=true;
+        if(ra.n){var SR=W.sessionStorage,rc=0;try{rc=+SR.getItem('mms-rs-n')||0;SR.setItem('mms-rs-n',String(rc+1))}catch(e){}
+          return io.set(JSON.stringify(r.merged)).then(function(){if(rc<3)location.reload()});}
         if(r.local.length){var SS=W.sessionStorage,c=0,t0=0;try{c=+SS.getItem('mms-rn')||0;t0=+SS.getItem('mms-rt')||0}catch(e){}
           if(Date.now()-t0>60000)c=0;
           if(c<2){try{SS.setItem('mms-rn',String(c+1));SS.setItem('mms-rt',String(Date.now()))}catch(e){}location.reload();return}}
