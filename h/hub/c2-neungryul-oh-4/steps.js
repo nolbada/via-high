@@ -16,5 +16,5 @@ window.HUBCFG={
  notice:['10/17(토)은 학원 수업이 없어요','10/20(화)은 전국 모의고사예요'],
  noticeUntil:'2026-10-21',
  plan:'hub/c2-neungryul-oh-4/plan/',
- sync:'https://script.google.com/macros/s/AKfycbw1YQfKsgAXNk8NYoxOfz4bsCSy66fiim7HoFAUk162ksxrEbmspMs2UifNZ-93sdf05A/exec'
+ sync:''
 };
