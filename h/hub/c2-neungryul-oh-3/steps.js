@@ -14,5 +14,5 @@ window.HUBCFG={
  ],
  mock:[],
  plan:'hub/c2-neungryul-oh-3/plan/',
- sync:'https://script.google.com/macros/s/AKfycbw1YQfKsgAXNk8NYoxOfz4bsCSy66fiim7HoFAUk162ksxrEbmspMs2UifNZ-93sdf05A/exec'
+ sync:''
 };
