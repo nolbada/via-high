@@ -15,9 +15,6 @@
 </style></head><body><div class="wrap"><h1>TEST 링크 모음 (선생님)</h1><div id="L"></div></div>
 <script>
 var DATA=[
- {sch:'주성고 2학년',b:'영어II',list:[
-  {n:'주요 문장 15',s:'4과 · 한글 보고 영어로 말하기 · 선생님이 정답지로 판별',u:'jusung-go2/key15-teacher.html'}
- ]}
 ];
 function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 document.getElementById('L').innerHTML=DATA.map(function(g){return '<div class="sch g1"><h2>'+e(g.sch)+' <span class="badge">'+e(g.b)+'</span></h2>'+g.list.map(function(c){return '<div class="r"><a href="../../'+c.u+'"><span>'+e(c.n)+'<br><small>'+e(c.s)+'</small></span></a></div>'}).join('')+'</div>'}).join('');
