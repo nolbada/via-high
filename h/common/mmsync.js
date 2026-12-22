@@ -1,11 +1,12 @@
 /* 학생 기록 보관(v2): 학생 로그인 계정(vmm/<학생ID>)에 앱 기록을 함께 보관한다.
    - 이어가기(two): 미니모고(via_mm_h?_NNx_이름). 열릴 때 서버 기록과 합치고, 저장될 때 서버에 올린다. 더 진행된 쪽을 남기고 지우지 않는다.
-   - 거울(mirror): 더블보카 Core·Pro(dvc_·dvp_done/rv/exam/star/wl_..._이름), 천일문S(sj_looked2_이름, sj_missed_이름). 올리기만 한다. 서버 기록을 이 기기로 되돌리지 않는다(선생님 초기화와 충돌 방지).
+   - 단어 모음(tri): 천일문S(sj_looked2_이름, sj_missed_이름). 다른 기기에서도 이어지고, 지운 단어는 되살리지 않는다(2026-12-22).
+   - 거울(mirror): 더블보카 Core·Pro(dvc_·dvp_done/rv/exam/star/wl_..._이름). 올리기만 한다. 서버 기록을 이 기기로 되돌리지 않는다(선생님 초기화와 충돌 방지).
    선생님 미리보기(?t=1)와 학생이 아닌 로그인에서는 아무것도 하지 않는다. */
 (function(){try{
   var W=window;if(W.__mms)return;W.__mms=1;
-  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dv[cp]_done_(.+)$/},{re:/^dv[cp]_rv_(.+)$/},{re:/^dv[cp]_exam_\d+_(.+)$/},{re:/^dv[cp]_star_(.+)_\d+$/},{re:/^dv[cp]_wl_[^_]+_(.+)$/},{re:/^sj_looked2_(.+)$/},{re:/^sj_missed_(.+)$/},{re:/^mg2v:([^:]+):[^:]+$/,two:1,u:1}];
-  function famOf(k){var i,m;for(i=0;i<FAM.length;i++){m=FAM[i].re.exec(k);if(m)return {n:m[1],two:!!FAM[i].two,u:!!FAM[i].u}}return null}
+  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dv[cp]_done_(.+)$/},{re:/^dv[cp]_rv_(.+)$/},{re:/^dv[cp]_exam_\d+_(.+)$/},{re:/^dv[cp]_star_(.+)_\d+$/},{re:/^dv[cp]_wl_[^_]+_(.+)$/},{re:/^sj_looked2_(.+)$/,tri:1},{re:/^sj_missed_(.+)$/,tri:1},{re:/^mg2v:([^:]+):[^:]+$/,two:1,u:1}];
+  function famOf(k){var i,m;for(i=0;i<FAM.length;i++){m=FAM[i].re.exec(k);if(m)return {n:m[1],two:!!FAM[i].two,u:!!FAM[i].u,tri:!!FAM[i].tri}}return null}
   function eq(a,b){return String(a).toLowerCase()===String(b).toLowerCase()}
   function score(s){try{var o=JSON.parse(s),n=0,k;if(o.sub&&typeof o.sub.s==='number')n+=1000;if(o.locked)n+=Object.keys(o.locked).length*10;
     if(o.res)for(k in o.res)n+=Object.keys(o.res[k]||{}).length;if(o.checks)for(k in o.checks)n+=Object.keys(o.checks[k]||{}).length;
@@ -13,14 +14,22 @@
   /* a=이 기기 기록, b=서버 기록. 더 진행된 쪽, 같으면 이 기기 것 */
   function pick(a,b){if(a==null)return b;if(b==null)return a;if(a===b)return a;return score(b)>score(a)?b:a}
   function union(a,b){if(a==null)return b;if(b==null)return a;try{var x=JSON.parse(a),y=JSON.parse(b);if(!Array.isArray(x)||!Array.isArray(y))return a;var o=x.slice(),i;for(i=0;i<y.length;i++)if(o.indexOf(y[i])<0)o.push(y[i]);return JSON.stringify(o)}catch(e){return a}}
+  /* 단어 모음(천일문S) 합치기. b=지난번에 서버와 맞춘 내용, l=이 기기, s=서버. 어느 쪽에서든 지운 단어는 지운 채로, 새로 생긴 단어는 양쪽 다 살린다 */
+  function tri(b,l,s){if(l==null)return s;if(s==null||l===s)return l;var B={},X,Y,o={},ch=false,h=Object.prototype.hasOwnProperty;
+    try{X=JSON.parse(l);Y=JSON.parse(s);if(!X||!Y||typeof X!=='object'||typeof Y!=='object'||Array.isArray(X)||Array.isArray(Y))return l}catch(e){return l}
+    try{B=(b&&JSON.parse(b))||{}}catch(e){B={}}
+    Object.keys(X).forEach(function(k){if(h.call(Y,k)){var p=X[k],q=Y[k],a=+((p&&p.c)||p)||0,c=+((q&&q.c)||q)||0;if(c>a){o[k]=q;ch=true}else o[k]=p}else if(h.call(B,k))ch=true;else o[k]=X[k]});
+    Object.keys(Y).forEach(function(k){if(!h.call(X,k)&&!h.call(B,k)){o[k]=Y[k];ch=true}});
+    return ch?JSON.stringify(o):l}
+  function bk(k){return 'mms_b|'+k}
   function mine(L,name){var a=[],i,k,f;for(i=0;i<L.length;i++){k=L.key(i);f=k&&famOf(k);if(f&&eq(f.n,name))a.push(k)}return a}
   /* 서버 m(문자열)을 이 기기와 합친다. local: 이 기기에서 바뀐 키(이어가기만), merged: 서버에 올릴 객체, same: 서버와 같음 */
-  function merge(L,name,sm,setL){
+  function merge(L,name,sm,setL,open){
     var srv={},ch=[],mg={};try{srv=sm?JSON.parse(sm):{}}catch(e){srv={}}
     Object.keys(srv).forEach(function(k){var f=famOf(k);if(f&&eq(f.n,name)&&typeof srv[k]==='string')mg[k]=srv[k]});
-    mine(L,name).forEach(function(k){var v=L.getItem(k),f=famOf(k);if(v==null)return;mg[k]=f.two?(f.u?union(v,mg[k]==null?null:mg[k]):pick(v,mg[k]==null?null:mg[k])):v});
+    mine(L,name).forEach(function(k){var v=L.getItem(k),f=famOf(k);if(v==null)return;mg[k]=f.tri?tri(L.getItem(bk(k)),v,mg[k]==null?null:mg[k]):f.two?(f.u?union(v,mg[k]==null?null:mg[k]):pick(v,mg[k]==null?null:mg[k])):v});
     if(typeof srv.__rs==='string')mg.__rs=srv.__rs;
-    Object.keys(mg).forEach(function(k){var f=famOf(k);if(f&&f.two&&L.getItem(k)!==mg[k]){ch.push(k);setL(k,mg[k])}});
+    Object.keys(mg).forEach(function(k){var f=famOf(k);if(f&&(f.two||(f.tri&&open))&&L.getItem(k)!==mg[k]){ch.push(k);setL(k,mg[k])}if(f&&f.tri&&open&&typeof srv[k]==='string')setL(bk(k),srv[k])});
     return {local:ch,merged:mg,same:JSON.stringify(mg)===JSON.stringify(srv)};
   }
   /* 선생님 기록 버리기(2026-12-17): 서버 기록(m)의 __rs 에 [{k:'기록 키',id:'표시'}]를 두면, 그 학생 기기에서 처음 열릴 때 해당 키를 이 기기와 서버에서 지운다. 표시별로 한 번만 적용. */
@@ -28,10 +37,10 @@
     try{list=JSON.parse(typeof o.__rs==='string'?o.__rs:'[]')}catch(e){list=[]}if(!Array.isArray(list))list=[];
     try{done=JSON.parse(L.getItem('mms_rs')||'[]')}catch(e){done=[]}if(!Array.isArray(done))done=[];
     list.forEach(function(x){if(!x||typeof x.k!=='string')return;var id=x.k+'|'+x.id,f=famOf(x.k);if(done.indexOf(id)>=0||!f||!eq(f.n,name))return;
-      rmL(x.k);delete o[x.k];done.push(id);n++});
+      rmL(x.k);rmL(bk(x.k));delete o[x.k];done.push(id);n++});
     if(n)setL('mms_rs',JSON.stringify(done));
     return {sm:n?JSON.stringify(o):sm,n:n}}
-  W.__mmsCore={score:score,pick:pick,union:union,merge:merge,mine:mine,famOf:famOf,applyRs:applyRs};
+  W.__mmsCore={tri:tri,bk:bk,score:score,pick:pick,union:union,merge:merge,mine:mine,famOf:famOf,applyRs:applyRs};
   if(W.__mmsTest)return;
   if(/[?&]t=1(&|$)/.test(location.search))return;
   var L;try{L=W.localStorage;L.length}catch(e){return}
@@ -44,9 +53,12 @@
   function push(){
     if(!io||busy||!name)return;busy=true;
     io.get().then(function(sm){
-      var r=merge(L,name,sm,rawSet),s=JSON.stringify(r.merged);
-      if(s==='{}'||s.length>350000||r.same)return;
-      return io.set(s).then(function(){last=s})
+      var r=merge(L,name,sm,rawSet),s=JSON.stringify(r.merged),tb=[];
+      mine(L,name).forEach(function(k){if(famOf(k).tri)tb.push([k,L.getItem(k)])});
+      function based(){tb.forEach(function(x){if(x[1]!=null)rawSet(bk(x[0]),x[1])})}
+      if(r.same){based();return}
+      if(s==='{}'||s.length>350000)return;
+      return io.set(s).then(function(){last=s;based()})
     }).catch(function(){}).then(function(){busy=false});
   }
   var V='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyC88G-OjMJOqVqnIVqunzh7fvk91wtKKnA",projectId:"h-roadmap",appId:"1:575520405083:web:b9f40b64cb0ae3d1a9317e"};
@@ -66,7 +78,7 @@
       name=n;
       return io.get().then(function(sm){
         var ra=applyRs(L,name,sm,rawSet,function(k){L.removeItem(k)});sm=ra.sm;
-        var r=merge(L,name,sm,rawSet);ready=true;
+        var r=merge(L,name,sm,rawSet,true);ready=true;
         if(ra.n){var SR=W.sessionStorage,rc=0;try{rc=+SR.getItem('mms-rs-n')||0;SR.setItem('mms-rs-n',String(rc+1))}catch(e){}
           return io.set(JSON.stringify(r.merged)).then(function(){if(rc<3)location.reload()});}
         if(r.local.length){var SS=W.sessionStorage,c=0,t0=0;try{c=+SS.getItem('mms-rn')||0;t0=+SS.getItem('mms-rt')||0}catch(e){}
