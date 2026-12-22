@@ -5,7 +5,7 @@
    선생님 미리보기(?t=1)와 학생이 아닌 로그인에서는 아무것도 하지 않는다. */
 (function(){try{
   var W=window;if(W.__mms)return;W.__mms=1;
-  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dv[cp]_done_(.+)$/},{re:/^dv[cp]_rv_(.+)$/},{re:/^dv[cp]_exam_\d+_(.+)$/},{re:/^dv[cp]_star_(.+)_\d+$/},{re:/^dv[cp]_wl_[^_]+_(.+)$/},{re:/^sj_looked2_(.+)$/,tri:1},{re:/^sj_missed_(.+)$/,tri:1},{re:/^mg2v:([^:]+):[^:]+$/,two:1,u:1}];
+  var FAM=[{re:/^via_mm_h[123]_\d\d[ab]_(.+)$/,two:1},{re:/^dv[cp]_done_(.+)$/},{re:/^dv[cp]_rv_(.+)$/},{re:/^dv[cp]_exam_\d+_(.+)$/},{re:/^dv[cp]_star_(.+)_\d+$/},{re:/^dv[cp]_wl_[^_]+_(.+)$/},{re:/^sj_looked2_(.+)$/,tri:1},{re:/^sj_missed_(.+)$/,tri:1},{re:/^eobeop_sent_(.+)$/,tri:1},{re:/^mg2v:([^:]+):[^:]+$/,two:1,u:1}];
   function famOf(k){var i,m;for(i=0;i<FAM.length;i++){m=FAM[i].re.exec(k);if(m)return {n:m[1],two:!!FAM[i].two,u:!!FAM[i].u,tri:!!FAM[i].tri}}return null}
   function eq(a,b){return String(a).toLowerCase()===String(b).toLowerCase()}
   function score(s){try{var o=JSON.parse(s),n=0,k;if(o.sub&&typeof o.sub.s==='number')n+=1000;if(o.locked)n+=Object.keys(o.locked).length*10;
